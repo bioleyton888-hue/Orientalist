@@ -387,9 +387,7 @@ neomoor_shriner_title_gain_handler = {
 			scope:title = {
 				if = { limit = { this = title:h_usa } set_title_name = h_usa_neomoor_shriner set_variable = ate_neomoor_title_name }
 				else_if = { limit = { this = title:k_cuba } set_title_name = k_cuba_neomoor_shriner set_variable = ate_neomoor_title_name }
-				else_if = { limit = { this = title:d_miami } set_title_name = d_miami_neomoor_shriner set_variable = ate_neomoor_title_name }
 				else_if = { limit = { this = title:c_miami_dade } set_title_name = c_miami_dade_neomoor_shriner set_variable = ate_neomoor_title_name }
-				else_if = { limit = { this = title:c_orlando } set_title_name = c_orlando_neomoor_shriner set_variable = ate_neomoor_title_name }
 				else_if = { limit = { this = title:c_atlanta } set_title_name = c_atlanta_neomoor_shriner set_variable = ate_neomoor_title_name }
 				else_if = { limit = { this = title:b_us_ga_atlanta } set_title_name = b_us_ga_atlanta_neomoor_shriner set_variable = ate_neomoor_title_name }
 				else_if = { limit = { this = title:c_detroit } set_title_name = c_detroit_neomoor_shriner set_variable = ate_neomoor_title_name }
@@ -406,6 +404,9 @@ neomoor_shriner_title_gain_handler = {
 				else_if = { limit = { this = title:c_st_louis } set_title_name = c_st_louis_neomoor_shriner set_variable = ate_neomoor_title_name }
 				else_if = { limit = { this = title:c_dallas } set_title_name = c_dallas_neomoor_shriner set_variable = ate_neomoor_title_name }
 				else_if = { limit = { this = title:c_seattle } set_title_name = c_seattle_neomoor_shriner set_variable = ate_neomoor_title_name }
+				# A title renamed by an earlier build but since dropped from the list (Gold Coast duchy, Orlando):
+				# give it back its normal name.
+				else_if = { limit = { has_variable = ate_neomoor_title_name } reset_title_name = yes remove_variable = ate_neomoor_title_name }
 			}
 		}
 		else_if = {
