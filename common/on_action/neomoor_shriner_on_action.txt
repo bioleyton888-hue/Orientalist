@@ -249,7 +249,7 @@ neomoor_shriner_title_gain_handler = {
 				title:k_louisiana = { set_title_name = k_louisiana_neomoor }
 			}
 			else = {
-				title:k_louisiana = { set_title_name = k_louisiana }
+				title:k_louisiana = { reset_title_name = yes }
 			}
 		}
 		else_if = {
@@ -264,7 +264,7 @@ neomoor_shriner_title_gain_handler = {
 				title:k_norflo = { set_title_name = k_norflo_neomoor_shriner }
 			}
 			else = {
-				title:k_norflo = { set_title_name = k_norflo }
+				title:k_norflo = { reset_title_name = yes }
 			}
 		}
 		else_if = {
@@ -279,7 +279,7 @@ neomoor_shriner_title_gain_handler = {
 				title:k_west_florida = { set_title_name = k_west_florida_neomoor_shriner }
 			}
 			else = {
-				title:k_west_florida = { set_title_name = k_west_florida }
+				title:k_west_florida = { reset_title_name = yes }
 			}
 		}
 		else_if = {
@@ -294,7 +294,7 @@ neomoor_shriner_title_gain_handler = {
 				title:k_georgia = { set_title_name = k_georgia_neomoor_shriner }
 			}
 			else = {
-				title:k_georgia = { set_title_name = k_georgia }
+				title:k_georgia = { reset_title_name = yes }
 			}
 		}
 		else_if = {
@@ -309,7 +309,7 @@ neomoor_shriner_title_gain_handler = {
 				title:k_tarheel = { set_title_name = k_tarheel_neomoor_shriner }
 			}
 			else = {
-				title:k_tarheel = { set_title_name = k_tarheel }
+				title:k_tarheel = { reset_title_name = yes }
 			}
 		}
 		else_if = {
@@ -324,7 +324,7 @@ neomoor_shriner_title_gain_handler = {
 				title:k_gotham = { set_title_name = k_gotham_neomoor_shriner }
 			}
 			else = {
-				title:k_gotham = { set_title_name = k_gotham }
+				title:k_gotham = { reset_title_name = yes }
 			}
 		}
 		else_if = {
@@ -339,7 +339,7 @@ neomoor_shriner_title_gain_handler = {
 				title:k_michigan = { set_title_name = k_michigan_neomoor_shriner }
 			}
 			else = {
-				title:k_michigan = { set_title_name = k_michigan }
+				title:k_michigan = { reset_title_name = yes }
 			}
 		}
 		else_if = {
@@ -354,7 +354,7 @@ neomoor_shriner_title_gain_handler = {
 				title:d_detroit = { set_title_name = d_detroit_neomoor_shriner }
 			}
 			else = {
-				title:d_detroit = { set_title_name = d_detroit }
+				title:d_detroit = { reset_title_name = yes }
 			}
 		}
 		else_if = {
@@ -369,7 +369,50 @@ neomoor_shriner_title_gain_handler = {
 				title:e_gulf_empire = { set_title_name = e_gulf_empire_neomoor }
 			}
 			else = {
-				title:e_gulf_empire = { set_title_name = e_gulf_empire }
+				title:e_gulf_empire = { reset_title_name = yes }
+			}
+		}
+		# CK2 After the End Neomoor names, ported 2026-12-04 (k_magnolia "Genieland" left out on purpose:
+		# Genie Land stays on k_louisiana). Placed LAST: it is the catch-all for every other title
+		# a Neomoor/Shriner gains, so only cheap identity checks run inside.
+		# The variable marks titles WE renamed, so the reset below only touches those and uses
+		# reset_title_name, which keeps ATE's cultural_names (Yiddish, Ojibwe, Japanese...) working.
+		else_if = {
+			limit = {
+				OR = {
+					culture = culture:neomoor
+					faith = faith:shriner
+				}
+			}
+			scope:title = {
+				if = { limit = { this = title:h_usa } set_title_name = h_usa_neomoor_shriner set_variable = ate_neomoor_title_name }
+				else_if = { limit = { this = title:k_cuba } set_title_name = k_cuba_neomoor_shriner set_variable = ate_neomoor_title_name }
+				else_if = { limit = { this = title:d_miami } set_title_name = d_miami_neomoor_shriner set_variable = ate_neomoor_title_name }
+				else_if = { limit = { this = title:c_miami_dade } set_title_name = c_miami_dade_neomoor_shriner set_variable = ate_neomoor_title_name }
+				else_if = { limit = { this = title:c_orlando } set_title_name = c_orlando_neomoor_shriner set_variable = ate_neomoor_title_name }
+				else_if = { limit = { this = title:c_atlanta } set_title_name = c_atlanta_neomoor_shriner set_variable = ate_neomoor_title_name }
+				else_if = { limit = { this = title:b_us_ga_atlanta } set_title_name = b_us_ga_atlanta_neomoor_shriner set_variable = ate_neomoor_title_name }
+				else_if = { limit = { this = title:c_detroit } set_title_name = c_detroit_neomoor_shriner set_variable = ate_neomoor_title_name }
+				else_if = { limit = { this = title:c_chicago } set_title_name = c_chicago_neomoor_shriner set_variable = ate_neomoor_title_name }
+				else_if = { limit = { this = title:c_milwaukee } set_title_name = c_milwaukee_neomoor_shriner set_variable = ate_neomoor_title_name }
+				else_if = { limit = { this = title:c_pittsburgh } set_title_name = c_pittsburgh_neomoor_shriner set_variable = ate_neomoor_title_name }
+				else_if = { limit = { this = title:c_philadelphia } set_title_name = c_philadelphia_neomoor_shriner set_variable = ate_neomoor_title_name }
+				else_if = { limit = { this = title:c_new_york } set_title_name = c_new_york_neomoor_shriner set_variable = ate_neomoor_title_name }
+				else_if = { limit = { this = title:b_us_ny_manhattan } set_title_name = b_us_ny_manhattan_neomoor_shriner set_variable = ate_neomoor_title_name }
+				else_if = { limit = { this = title:c_kings } set_title_name = c_kings_neomoor_shriner set_variable = ate_neomoor_title_name }
+				else_if = { limit = { this = title:b_us_ny_brooklyn } set_title_name = b_us_ny_brooklyn_neomoor_shriner set_variable = ate_neomoor_title_name }
+				else_if = { limit = { this = title:b_us_ny_queens } set_title_name = b_us_ny_queens_neomoor_shriner set_variable = ate_neomoor_title_name }
+				else_if = { limit = { this = title:c_new_haven } set_title_name = c_new_haven_neomoor_shriner set_variable = ate_neomoor_title_name }
+				else_if = { limit = { this = title:c_st_louis } set_title_name = c_st_louis_neomoor_shriner set_variable = ate_neomoor_title_name }
+				else_if = { limit = { this = title:c_dallas } set_title_name = c_dallas_neomoor_shriner set_variable = ate_neomoor_title_name }
+				else_if = { limit = { this = title:c_seattle } set_title_name = c_seattle_neomoor_shriner set_variable = ate_neomoor_title_name }
+			}
+		}
+		else_if = {
+			limit = { scope:title = { has_variable = ate_neomoor_title_name } }
+			scope:title = {
+				reset_title_name = yes
+				remove_variable = ate_neomoor_title_name
 			}
 		}
 	}
