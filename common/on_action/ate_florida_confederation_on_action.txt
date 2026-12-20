@@ -1,0 +1,175 @@
+﻿# Portia Seacole's invasion of Florida and the Florida Confederation — on_action hooks.
+# Moved out of neomoor_shriner_on_action.txt (2.9.2). on_action blocks merge across files.
+# Every handler opens with `this = character:caribe_seacole_portia_jamaica2`, so for everyone
+# else the cost is one identity check.
+
+on_title_gain = {
+	on_actions = {
+		ate_portia_conquest_handler
+	}
+}
+
+on_title_lost = {
+	on_actions = {
+		ate_portia_title_lost_handler
+	}
+}
+
+on_death = {
+	on_actions = {
+		ate_portia_death_handler
+	}
+}
+
+yearly_playable_pulse = {
+	on_actions = {
+		ate_portia_florida_lost_check
+	}
+}
+
+ate_portia_title_lost_handler = {
+	trigger = {
+		this = character:caribe_seacole_portia_jamaica2
+		exists = global_var:ate_florida_confed_active
+		# Cheap gate: the title just lost is a tracked Florida duchy or a county within one
+		scope:title = { ate_is_tracked_florida_title_trigger = yes }
+		# A grant or internal reshuffle is NOT a real loss — if the new holder is one of
+		# Portia's vassals the land stays in her realm and the arc stays alive
+		NOT = {
+			scope:new_holder ?= {
+				target_is_liege_or_above = character:caribe_seacole_portia_jamaica2
+			}
+		}
+		# After this loss her REALM (vassal-held counties included) has no county left in
+		# the tracked duchies. this != scope:title excludes the title being lost — at
+		# on_title_lost it is still counted (see vanilla title_on_actions.txt).
+		NOT = {
+			any_realm_county = {
+				this != scope:title
+				ate_in_tracked_florida_duchy_trigger = yes
+			}
+		}
+	}
+	effect = {
+		# Consume the flag NOW so the other title losses in this same tick don't also schedule it
+		remove_global_variable = ate_florida_confed_active
+		random_player = { limit = { ate_florida_confed_recipient_trigger = yes } trigger_event = { id = ate_florida_disband.0001 days = 1 } }
+	}
+}
+
+# Yearly fallback for the disband arc: Portia's own on_title_lost can never see a VASSAL
+# losing tracked land (on_title_lost fires on the vassal, not her). Once the confederation
+# is active, check once a year whether her realm still holds any county in the four
+# duchies; if not, fire the driven-out ending (up to a year late, cheap the rest of the game).
+ate_portia_florida_lost_check = {
+	trigger = {
+		this = character:caribe_seacole_portia_jamaica2
+		exists = global_var:ate_florida_confed_active
+		NOT = {
+			any_realm_county = {
+				ate_in_tracked_florida_duchy_trigger = yes
+			}
+		}
+	}
+	effect = {
+		remove_global_variable = ate_florida_confed_active
+		random_player = { limit = { ate_florida_confed_recipient_trigger = yes } trigger_event = { id = ate_florida_disband.0001 days = 1 } }
+	}
+}
+
+ate_portia_death_handler = {
+	trigger = {
+		this = character:caribe_seacole_portia_jamaica2
+		exists = global_var:ate_florida_confed_active
+	}
+	effect = {
+		remove_global_variable = ate_florida_confed_active
+		random_player = { limit = { ate_florida_confed_recipient_trigger = yes } trigger_event = { id = ate_florida_disband.0003 days = 1 } }
+	}
+}
+
+# Portia conquest events — fire when Portia gains d_miami, d_suncoast, d_eyefour, or d_first_coast,
+# OR when a county gain leaves her realm in complete control of one of those duchies without the
+# duchy title itself (the AI may conquer county-by-county and never create/usurp the duchy).
+# Per-duchy took-flags keep the county path and a later title creation from double-firing.
+ate_portia_conquest_handler = {
+	trigger = {
+		this = character:caribe_seacole_portia_jamaica2
+		scope:title = { ate_is_tracked_florida_title_trigger = yes }
+	}
+	effect = {
+		# Fire per-duchy flavor event on the player the day after Portia takes the duchy —
+		# either the title itself, or full de jure control of it via a county gain
+		if = {
+			limit = {
+				NOT = { has_character_flag = ate_portia_took_miami }
+				OR = {
+					scope:title = { this = title:d_miami }
+					AND = {
+						scope:title = { tier = tier_county duchy = title:d_miami }
+						completely_controls = title:d_miami
+					}
+				}
+			}
+			add_character_flag = ate_portia_took_miami
+			random_player = { limit = { ate_florida_confed_recipient_trigger = yes } trigger_event = { id = ate_portia.0001 days = 1 } }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_character_flag = ate_portia_took_suncoast }
+				OR = {
+					scope:title = { this = title:d_suncoast }
+					AND = {
+						scope:title = { tier = tier_county duchy = title:d_suncoast }
+						completely_controls = title:d_suncoast
+					}
+				}
+			}
+			add_character_flag = ate_portia_took_suncoast
+			random_player = { limit = { ate_florida_confed_recipient_trigger = yes } trigger_event = { id = ate_portia.0002 days = 1 } }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_character_flag = ate_portia_took_eyefour }
+				OR = {
+					scope:title = { this = title:d_eyefour }
+					AND = {
+						scope:title = { tier = tier_county duchy = title:d_eyefour }
+						completely_controls = title:d_eyefour
+					}
+				}
+			}
+			add_character_flag = ate_portia_took_eyefour
+			random_player = { limit = { ate_florida_confed_recipient_trigger = yes } trigger_event = { id = ate_portia.0003 days = 1 } }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_character_flag = ate_portia_took_first_coast }
+				OR = {
+					scope:title = { this = title:d_first_coast }
+					AND = {
+						scope:title = { tier = tier_county duchy = title:d_first_coast }
+						completely_controls = title:d_first_coast
+					}
+				}
+			}
+			add_character_flag = ate_portia_took_first_coast
+			random_player = { limit = { ate_florida_confed_recipient_trigger = yes } trigger_event = { id = ate_portia.0004 days = 1 } }
+		}
+		# On the first duchy taken (by title or by full county control), schedule the
+		# confederation event on the player after 30 days
+		if = {
+			limit = {
+				NOT = { has_character_flag = ate_portia_confederation_scheduled }
+				OR = {
+					has_character_flag = ate_portia_took_miami
+					has_character_flag = ate_portia_took_suncoast
+					has_character_flag = ate_portia_took_eyefour
+					has_character_flag = ate_portia_took_first_coast
+				}
+			}
+			add_character_flag = ate_portia_confederation_scheduled
+			random_player = { limit = { ate_florida_confed_recipient_trigger = yes } trigger_event = { id = ate_florida_confed.0001 days = 30 } }
+		}
+	}
+}

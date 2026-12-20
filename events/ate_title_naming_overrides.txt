@@ -22,10 +22,7 @@ title_event.5000 = {
 			if = {
 				limit = {
 					house = house:house_waltney_ababwa
-					OR = {
-						culture = culture:neomoor
-						faith = faith:shriner
-					}
+					ate_is_neomoor_or_shriner_trigger = yes
 				}
 				title:k_florida = {
 					set_title_name = k_florida_agrabah
@@ -43,10 +40,7 @@ title_event.5000 = {
 			}
 			else_if = {
 				limit = {
-					OR = {
-						culture = culture:neomoor
-						faith = faith:shriner
-					}
+					ate_is_neomoor_or_shriner_trigger = yes
 				}
 				title:k_florida = {
 					set_title_name = k_florida_agrabah
@@ -74,10 +68,7 @@ title_event.5002 = {
 			if = {
 				limit = {
 					house = house:house_waltney_ababwa
-					OR = {
-						culture = culture:neomoor
-						faith = faith:shriner
-					}
+					ate_is_neomoor_or_shriner_trigger = yes
 				}
 				title:k_soflo = {
 					set_title_name = k_soflo_neomoor_shriner
@@ -92,10 +83,7 @@ title_event.5002 = {
 			}
 			else_if = {
 				limit = {
-					OR = {
-						culture = culture:neomoor
-						faith = faith:shriner
-					}
+					ate_is_neomoor_or_shriner_trigger = yes
 				}
 				title:k_soflo = {
 					set_title_name = k_soflo_neomoor_shriner

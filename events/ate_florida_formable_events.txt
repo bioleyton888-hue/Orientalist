@@ -36,10 +36,7 @@ ate_florida_formables.0010 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = {
-					OR = {
-						faith = faith:shriner
-						culture = culture:neomoor
-					}
+					ate_is_neomoor_or_shriner_trigger = yes
 				}
 				desc = ate_florida_formables.0010.t.shriner
 			}
@@ -50,10 +47,7 @@ ate_florida_formables.0010 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = {
-					OR = {
-						faith = faith:shriner
-						culture = culture:neomoor
-					}
+					ate_is_neomoor_or_shriner_trigger = yes
 				}
 				desc = ate_florida_formables.0010.desc.shriner
 			}

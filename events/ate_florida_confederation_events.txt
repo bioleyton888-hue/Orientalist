@@ -112,41 +112,10 @@ ate_florida_confed.0001 = {
 		}
 		every_ruler = {
 			limit = {
-				is_independent_ruler = yes
-				is_landed = yes
 				is_confederation_member = no
 				this != root
-				OR = {
-					any_held_title = {
-						tier = tier_county
-						OR = {
-							duchy = title:d_miami
-							duchy = title:d_suncoast
-							duchy = title:d_eyefour
-							duchy = title:d_first_coast
-							duchy = title:d_muskogee
-							duchy = title:d_florabama
-						}
-					}
-				}
-				NOR = {
-					any_held_title = { this = title:e_hcc }
-					top_liege = { primary_title = title:e_hcc }
-					primary_title = { de_jure_liege = title:e_hcc }
-				}
-				NOT = {
-					any_held_title = {
-						tier = tier_kingdom
-						OR = {
-							this = title:k_cuba
-							this = title:k_domingo
-							this = title:k_haiti
-							this = title:k_antilles
-							this = title:k_west_indies
-							this = title:k_hispaniola
-						}
-					}
-				}
+				# Same test as the event recipients: independent, holds Florida land, not HCC, not Caribbean
+				ate_florida_confed_recipient_trigger = yes
 			}
 			root.confederation = {
 				add_confederation_member = prev

@@ -1,0 +1,11 @@
+﻿### Neomoor / Shriner — shared triggers ###
+
+# Character scope. True for a Neomoor by culture OR a Shriner by faith.
+# The identity check behind the title renames (neomoor_shriner_on_action.txt), the k_florida /
+# k_soflo naming events, the Gulf formable texts and the Lamp legend seed.
+ate_is_neomoor_or_shriner_trigger = {
+	OR = {
+		culture = culture:neomoor
+		faith = faith:shriner
+	}
+}
