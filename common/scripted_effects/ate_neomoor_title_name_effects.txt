@@ -1,0 +1,22 @@
+﻿### Neomoor / Shriner title names — shared effects ###
+# Used by neomoor_shriner_title_gain_handler (common/on_action/neomoor_shriner_on_action.txt).
+# The variable ate_neomoor_title_name marks the titles THIS mod renamed, so a reset only ever
+# touches those. That keeps ATE's own cultural_names (Yiddish, Ojibwe, Japanese...) and any
+# name another mod sets safe.
+
+# Title scope. Give the title its Neomoor/Shriner name and tag it.
+# Usage: ate_neomoor_set_title_name_effect = { NAME = k_norflo_neomoor_shriner }
+ate_neomoor_set_title_name_effect = {
+	set_title_name = $NAME$
+	set_variable = ate_neomoor_title_name
+}
+
+# Title scope. Undo our rename, if there is one. Always reset_title_name, never
+# set_title_name = <the title's own key>: that would freeze the name for every culture.
+ate_neomoor_reset_title_name_effect = {
+	if = {
+		limit = { has_variable = ate_neomoor_title_name }
+		reset_title_name = yes
+		remove_variable = ate_neomoor_title_name
+	}
+}

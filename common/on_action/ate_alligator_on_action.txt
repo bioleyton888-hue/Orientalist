@@ -12,6 +12,8 @@ random_yearly_playable_pulse = {
 # Acquisition — yearly chance for Floridian-heritage characters who do not yet have a gator.
 ate_floridian_alligator_gator_pulse = {
 	trigger = {
+		# The acquisition event is player-only, so reject the AI first
+		is_ai = no
 		culture = { has_cultural_pillar = heritage_floridian }
 		is_adult = yes
 		is_landed = yes

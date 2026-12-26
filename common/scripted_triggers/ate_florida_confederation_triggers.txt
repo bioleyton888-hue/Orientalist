@@ -1,22 +1,50 @@
 ﻿### Florida Confederation — shared triggers ###
 
+# County scope. The county lies in one of the four duchies Portia's invasion tracks.
+ate_in_tracked_florida_duchy_trigger = {
+	OR = {
+		duchy = title:d_miami
+		duchy = title:d_suncoast
+		duchy = title:d_eyefour
+		duchy = title:d_first_coast
+	}
+}
+
+# County scope. The county lies in one of the six Florida (SoFlo + NorFlo) duchies.
+ate_in_florida_duchy_trigger = {
+	OR = {
+		ate_in_tracked_florida_duchy_trigger = yes
+		duchy = title:d_muskogee
+		duchy = title:d_florabama
+	}
+}
+
+# Title scope. One of the four tracked duchy titles, or a county inside one of them.
+# The cheap first gate of Portia's on_title_gain / on_title_lost handlers.
+ate_is_tracked_florida_title_trigger = {
+	OR = {
+		this = title:d_miami
+		this = title:d_suncoast
+		this = title:d_eyefour
+		this = title:d_first_coast
+		AND = {
+			tier = tier_county
+			ate_in_tracked_florida_duchy_trigger = yes
+		}
+	}
+}
+
 # True for an independent ruler holding land in SoFlo or NorFlo who is neither
 # part of the HCC nor a Caribbean kingdom. Used to gate which player receives the
-# Portia-invasion / Florida-confederation events (see neomoor_shriner_on_action.txt).
+# Portia-invasion / Florida-confederation events (see ate_florida_confederation_on_action.txt)
+# and who is invited into the confederation (ate_florida_confed.0001).
 ate_florida_confed_recipient_trigger = {
 	is_independent_ruler = yes
 	is_landed = yes
 	# Holds a county in one of the six Florida (SoFlo + NorFlo) duchies
 	any_held_title = {
 		tier = tier_county
-		OR = {
-			duchy = title:d_miami
-			duchy = title:d_suncoast
-			duchy = title:d_eyefour
-			duchy = title:d_first_coast
-			duchy = title:d_muskogee
-			duchy = title:d_florabama
-		}
+		ate_in_florida_duchy_trigger = yes
 	}
 	# Not part of the HCC
 	NOR = {

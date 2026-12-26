@@ -10,10 +10,7 @@ ate_lamp_of_agrabah_seed = {
 	is_shown = {
 		has_dlc_feature = legends
 		NOT = { has_global_variable = ate_lamp_of_agrabah_legend }
-		OR = {
-			faith = faith:shriner
-			culture = culture:neomoor
-		}
+		ate_is_neomoor_or_shriner_trigger = yes
 	}
 	is_valid = {
 		is_playable_character = yes

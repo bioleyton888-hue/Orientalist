@@ -1,0 +1,517 @@
+﻿# FULL COPY of ATE's events/title_events.txt (same path = replaces it completely).
+# Only title_event.5000 (Florida) and title_event.5002 (Soflo) differ: look for NEOMOOR EDIT.
+# Why a full copy: redefining just those two IDs in another file leaves two versions of each
+# event, and which one the game keeps can change between launches ("Duplicated event ID" in
+# error.log). When ATE changes this file, take its new version and paste both edits back in.
+# Priority per title (first match wins):
+#   1. House Ababwa AND (neomoor OR shriner) -> Agrabah / al-Yaman
+#        (Ababwa is a cadet of dynn_caribe_waltney, so it must be checked before the dynasty)
+#   2. dynasty dynn_caribe_waltney -> Magic Kingdom / Epcot  (beats culture & faith)
+#   3. culture neomoor OR faith shriner -> Agrabah / al-Yaman
+#   4. else -> reset to Florida / Soflo
+# ATE fires both events on title gain, inheritance, usurpation and faith change; our conversion
+# decisions fire them too.
+
+namespace = title_event
+
+# Ascended Throne memory maintenance
+title_event.9900 = {
+	type = character_event
+	hidden = yes
+	cooldown = { days = 1 }
+
+	trigger = {
+		is_landless_adventurer = no
+		any_in_list = { variable = new_titles }
+	}
+
+	immediate = {
+		if = {
+			limit = { exists = root.var:ascended_throne_reason }
+			root.var:ascended_throne_reason = { save_scope_as = real_transfer_type }
+		}
+		else = {
+			scope:transfer_type = { save_scope_as = real_transfer_type }
+		}
+		if = {
+			limit = {
+				is_target_in_variable_list = {
+					name = new_titles
+					target = root.primary_title
+				}
+			}
+			primary_title = { save_scope_as = new_primary_title }
+		}
+		else = {
+			ordered_in_list = {
+				variable = new_titles
+				order_by = tier
+				save_scope_as = new_primary_title
+			}
+		}
+		if = {
+			limit = { exists = scope:new_primary_title.previous_holder }
+			scope:new_primary_title.previous_holder = { save_scope_as = flavor }
+		}
+		else = { save_scope_as = flavor }
+		create_character_memory = {
+			type = ascended_throne_memory
+
+			participants = {
+				flavor_character = scope:flavor
+			}
+		}
+		set_variable = {
+			name = title_count
+			value = -1
+		}
+		every_in_list = {
+			variable = new_titles
+			save_temporary_scope_as = title_temp
+			scope:new_memory = {
+				add_to_variable_list = {
+					name = new_titles
+					target = scope:title_temp
+				}
+			}
+			root = {
+				change_variable = {
+					name = title_count
+					add = 1
+				}
+			}
+		}
+		scope:new_memory = {
+			set_variable = {
+				name = title_count
+				value = root.var:title_count
+			}
+			set_variable = {
+				name = landed_title
+				value = scope:new_primary_title
+			}
+			set_variable = {
+				name = reason
+				value = scope:real_transfer_type
+			}
+			#Only children should get childhood memories
+			if = {
+				limit = {
+					root = { is_adult = no }
+				}
+				set_variable = childhood_memory
+			}
+			# Bonus scopes
+			if = {
+				limit = { exists = root.var:ascended_throne_extra }
+				set_variable = {
+					name = ascended_throne_extra
+					value = root.var:ascended_throne_extra
+				}
+				root = { remove_variable = ascended_throne_extra }
+			}
+		}
+		#Clean up LAAMPS who get the wrong governments in claimant wars
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = city_construction_is_temple_citadel
+						any_in_list = {
+							variable = new_titles
+							this = root.var:city_construction_is_temple_citadel
+						}
+					}
+					AND = {
+						has_variable = city_construction_is_castle
+						any_in_list = {
+							variable = new_titles
+							this = root.var:city_construction_is_castle
+						}
+					}
+				}
+			}
+			#Can the LAAMP become Mandala?
+			if = {
+				limit = { has_variable = city_construction_is_temple_citadel }
+				if = {
+					limit = {
+						#... we're lenient
+						faith = { has_doctrine = doctrine_polytheist }
+					}
+					#Sort out the House shenanigans
+					if = {
+						limit = { is_house_head = no }
+						house = { 
+							if = {
+								limit = {
+									house_head = { 
+										is_landed = no
+										is_courtier_of = root
+									}
+								}
+								set_house_head = root
+							}
+						}
+					}
+					else = {
+						house ?= {
+							set_house_aspiration = { type = no_aspect }
+						}
+					}	
+				}
+				#Otherwise go vanilla
+				else = {
+					if = {
+						limit = { ep3_is_clan_inclined_trigger = yes }
+						change_government = clan_government
+					}
+					else = { change_government = feudal_government }
+				}
+			}
+			#Otherwise we have city_construction_is_castle
+			else = {
+				#... Feudals shouldn't have temple capitals
+				if = {
+					limit = {
+						has_variable = holding_barony
+						capital_barony = { this != root.var:holding_barony }
+						capital_province = { has_holding_type = church_holding }
+					}
+					capital_province = { set_holding_type = castle_holding }				
+				}
+				#Otherwise go vanilla
+				else = {
+					if = {
+						limit = { ep3_is_clan_inclined_trigger = yes }
+						change_government = clan_government
+					}
+					else = { change_government = feudal_government }
+				}
+			}
+			remove_variable = city_construction_is_temple_citadel
+			remove_variable = city_construction_is_castle
+			remove_variable = holding_barony
+		}
+		clear_variable_list = new_titles
+		remove_variable = title_count	
+	}
+}
+
+#Lost title memory maintenance
+title_event.9901 = {
+	type = character_event
+	hidden = yes
+	cooldown = { days = 1 }
+
+	immediate = {
+		ordered_in_list = {
+			variable = lost_titles
+			order_by = tier
+			save_scope_as = highest_old_title
+		}
+		create_character_memory = {
+			type = lost_title_memory
+			
+			participants = {
+				new_holder = scope:new_holder
+			}
+		}
+		set_variable = {
+			name = title_count
+			value = -1
+		}
+		every_in_list = {
+			variable = lost_titles
+			save_temporary_scope_as = title_temp
+			scope:new_memory = {
+				add_to_variable_list = {
+					name = lost_titles
+					target = scope:title_temp
+				}
+			}
+			root = {
+				change_variable = {
+					name = title_count
+					add = 1
+				}
+			}
+		}
+		scope:new_memory = {
+			set_variable = {
+				name = title_count
+				value = root.var:title_count
+			}
+			set_variable = {
+				name = landed_title
+				value = scope:highest_old_title
+			}
+			set_variable = {
+				name = reason
+				value = scope:real_transfer_type
+			}
+			#Only children should get childhood memories
+			if = {
+				limit = {
+					root = { is_adult = no }
+				}
+				set_variable = childhood_memory
+			}
+			# Bonus scopes
+			if = {
+				limit = { exists = root.var:ascended_throne_extra }
+				set_variable = {
+					name = ascended_throne_extra
+					value = root.var:ascended_throne_extra
+				}
+				root = { remove_variable = ascended_throne_extra }
+			}
+		}
+		clear_variable_list = new_titles
+		remove_variable = title_count
+	}
+}
+
+# Make sure newbie adventurers aren't locked out of their camp.
+title_event.9911 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		government_has_flag = government_is_landless_adventurer
+		NOR = {
+			is_commanding_army = yes
+			exists = involved_activity
+			is_travelling = yes
+			is_imprisoned = yes
+		}
+	}
+
+	immediate = { set_location_to_default = yes }
+}
+
+title_event.9999 = {
+
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		always = yes
+	}
+	
+	immediate = {
+			save_scope_as = ruler
+			
+		primary_title = {
+			save_scope_as = old_title
+		}
+		
+		create_dynamic_title = {
+			tier = kingdom
+			name = $TYPE$_CREATED_TITLE_NAME
+		}
+			
+		scope:new_title = {
+			set_coa = scope:old_title
+			set_color_from_title = scope:old_title
+			set_capital_county = scope:old_title.title_capital_county
+			set_destroy_on_gain_same_tier = yes
+			set_delete_on_destroy = yes
+		}
+		
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = title_change
+		}
+
+		change_title_holder = {
+			holder = scope:ruler
+			change = scope:title_change
+		}
+
+		resolve_title_and_vassal_change = scope:title_change		
+	}
+}
+
+# Kingdom of Florida
+# NEOMOOR EDIT START (title_event.5000)
+title_event.5000 = {
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { has_title = title:k_florida }
+			if = {
+				limit = {
+					house = house:house_waltney_ababwa
+					ate_is_neomoor_or_shriner_trigger = yes
+				}
+				title:k_florida = {
+					set_title_name = k_florida_agrabah
+					set_title_color = { 0 163 71 }
+					set_definitive_form = no
+				}
+			}
+			else_if = {
+				limit = { dynasty = dynasty:dynn_caribe_waltney }
+				title:k_florida = {
+					set_title_name = k_florida_waltney
+					set_title_color = { 1 163 71 }
+					set_definitive_form = yes
+				}
+			}
+			else_if = {
+				limit = {
+					ate_is_neomoor_or_shriner_trigger = yes
+				}
+				title:k_florida = {
+					set_title_name = k_florida_agrabah
+					set_title_color = { 0 163 71 }
+					set_definitive_form = no
+				}
+			}
+			else = {
+				title:k_florida = {
+					reset_title_name = yes
+					set_title_color = { 0 163 71 }
+					set_definitive_form = no
+				}
+			}
+		}
+	}
+}
+# NEOMOOR EDIT END
+# Empire of California
+title_event.5001 = {
+	hidden = yes
+	immediate = {
+    	if = {
+    		limit = { has_title = title:e_california }
+        	if = {
+            	limit = {
+                    religion = religion:naturalist_religion
+            	}
+            	title:e_california = {
+            	    set_title_name = e_california_gnarlist
+                    set_title_color = { 191 132 21 }
+            	}
+        	}
+        	else = {
+            	title:e_california = {
+            	    reset_title_name = yes
+                    set_title_color = { 201 22 57 }
+            	}
+        	}
+		}
+	}
+}
+# Kingdom of Soflo
+# NEOMOOR EDIT START (title_event.5002)
+title_event.5002 = {
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { has_title = title:k_soflo }
+			if = {
+				limit = {
+					house = house:house_waltney_ababwa
+					ate_is_neomoor_or_shriner_trigger = yes
+				}
+				title:k_soflo = {
+					set_title_name = k_soflo_neomoor_shriner
+					set_title_color = { 237 207 18 }
+				}
+			}
+			else_if = {
+				limit = { dynasty = dynasty:dynn_caribe_waltney }
+				title:k_soflo = {
+					set_title_name = k_soflo_imaginerian
+				}
+			}
+			else_if = {
+				limit = {
+					ate_is_neomoor_or_shriner_trigger = yes
+				}
+				title:k_soflo = {
+					set_title_name = k_soflo_neomoor_shriner
+					set_title_color = { 237 207 18 }
+				}
+			}
+			else = {
+				title:k_soflo = {
+					reset_title_name = yes
+					set_title_color = { 237 207 18 }
+				}
+			}
+		}
+	}
+}
+# NEOMOOR EDIT END
+# Duchy of Eyefour
+title_event.5003 = {
+	hidden = yes
+	immediate = {
+    	if = {
+    		limit = { has_title = title:d_eyefour }
+        	if = {
+            	limit = {
+                    dynasty = dynasty:dynn_caribe_waltney
+            	}
+            	title:d_eyefour = {
+            	    set_title_name = d_eyefour_waltney
+            	}
+        	}
+        	else = {
+            	title:d_eyefour = {
+            	    reset_title_name = yes
+                    set_title_color = { 255 100 0 }
+            	}
+        	}
+		}
+	}
+}
+# Holy Columbian Commonwealth
+title_event.5004 = {
+	hidden = yes
+	immediate = {
+    	if = {
+    		limit = { has_title = title:e_hcc }
+        	if = {
+            	limit = {
+                    dynasty = dynasty:dynn_caribe_waltney
+            	}
+            	title:e_hcc = {
+            	    set_title_name = e_hcc_waltney
+            	}
+        	}
+        	else = {
+            	title:e_hcc = {
+            	    reset_title_name = yes
+                    set_title_color = { 0 50 59}
+            	}
+        	}
+		}
+	}
+}
+# Winnemac
+title_event.5005 = {
+	hidden = yes
+	immediate = {
+    	if = {
+    		limit = { has_title = title:e_winnemac }
+        	if = {
+            	limit = {
+                    dynasty = dynasty:dynn_great_lakes_grell
+            	}
+            	title:e_winnemac = {
+            	    set_title_name = e_winnemac_skartaris
+            	}
+        	}
+        	else = {
+            	title:e_winnemac = {
+            	    reset_title_name = yes
+                    set_title_color = { 17 55 91 }
+            	}
+        	}
+		}
+	}
+}
