@@ -62,6 +62,14 @@
  ate_shriner.0001.desc:0 "All praise is due to the Greatest! Once more has Detroit been brought under the fold of the Islamic faithful, as [ROOT.Char.GetTitledFirstNameNoTooltip] declares a month of celebration across the Shriner world in commemoration of the reconquest of the seat of House el-Shabazz. By virtue of this conquest, many have begun revering them as Ya-Shamal — also known as the Mahdi — the hero prophesied in the Alcoran and the Sunnah of the Prophet, who will honor them, their family, and their companions — the hero who will defeat Yakub and his works once and for all."
  ate_shriner.0001.a:0 "Badroulbadour's struggle was not for naught!"
 
+ # ate_shriner.0016 — Ya-Shamal, part 2: the celebration
+ ate_shriner.0016.t:0 "The First Night of Rejoicing"
+ ate_shriner.0016.desc:0 "Lanterns burn on every rooftop in D-Mecca tonight. Nobles in tall fezzes dance beside the sons of autoworkers, the drums have not rested since sunset, and the coffee flows as freely as the river.\n\nSuddenly you appear before them, and everybody falls silent. They kneel and begin the Salat, but they are not facing Mecca this time. Are they salating towards you?\n\nYou raise your blade above the crowd, and the whole city roars with one voice: 'Ya-Shamal! Ya-Shamal!'"
+ ate_shriner.0016.a:0 "Let all the North hear us!"
+
+ # Music — "Ibn Al-Noor" by Kevin MacLeod (incompetech.com), CC BY 4.0
+ mx_ate_ya_shamal:0 "Ibn Al-Noor"
+
 # Badroulbadour Chain — ate_badroulbadour.0001-0006
  ate_badroulbadour.0001.t:0 "A Captivating Dance"
  ate_badroulbadour.0001.desc:0 "Word reaches you of a dancer performing in the market — a woman whose grace and artistry have drawn crowds from across the city. Curiosity gets the better of you, and you go to see for yourself. You find her mid-performance, moving with a beauty that seems to belong to another world entirely. When the music stops, she turns — and for a moment, her eyes meet yours."

@@ -1,0 +1,9 @@
+﻿# "Ibn Al-Noor" Kevin MacLeod (incompetech.com)
+# Licensed under Creative Commons: By Attribution 4.0 License
+# http://creativecommons.org/licenses/by/4.0/
+# Played by ate_shriner.0001. Not a mood track, so it never plays on its own.
+mx_ate_ya_shamal = {
+	music = "file:/music/ate_shriner/ibn_al_noor.ogg"
+	name = "mx_ate_ya_shamal"
+	pause_factor = 25
+}

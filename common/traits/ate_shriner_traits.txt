@@ -55,7 +55,7 @@ ya_shamal = {
 
 ya_shamal_descendant = {
 	index = 1012
-	icon = ya_shamal_descendant.dds	# 2026-11-16: own icon (vanilla sayyid.dds: red circle, a small lamp instead of the calligraphy)
+	icon = ya_shamal_descendant.dds	# 2026-11-16: own icon (vanilla sayyid.dds: green circle, a small lamp instead of the calligraphy)
 	category = fame
 
 	shown_in_ruler_designer = no

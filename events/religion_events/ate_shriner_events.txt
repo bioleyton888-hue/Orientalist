@@ -55,14 +55,35 @@ ate_shriner.0001 = {
 	title = ate_shriner.0001.t
 	desc = ate_shriner.0001.desc
 	theme = faith
-	left_portrait = {
-		character = root
-		animation = personality_zealous
+	window = fullscreen_event	# this window shows no portraits
+	override_background = { reference = fp3_fullscreen_rekindle }
+
+	immediate = {
+		play_music_cue = mx_ate_ya_shamal
 	}
 
-	# Acknowledge — effects already applied by the decision
+	# Effects already applied by the decision; this only opens the celebration
 	option = {
 		name = ate_shriner.0001.a
+		trigger_event = { id = ate_shriner.0016 }
+	}
+}
+
+# 0016 — Ya-Shamal, part 2: the celebration (narrative only, opened by 0001)
+ate_shriner.0016 = {
+	type = character_event
+	title = ate_shriner.0016.t
+	desc = ate_shriner.0016.desc
+	theme = faith
+	window = big_event_window
+	override_background = { reference = ep2_holy_site_mena }
+	left_portrait = {
+		character = root
+		animation = celebrate_sword
+	}
+
+	option = {
+		name = ate_shriner.0016.a
 	}
 }
 
