@@ -1420,8 +1420,11 @@ ate_fez_ceremony.1008 = {
 			culture = culture:sunshiner
 			faith = root.location.faith
 			trait = drunkard
+			trait = education_martial_2	# SCRUM-42 (user): always martial
 			save_scope_as = ate_fez_florida_man
 		}
+		# SCRUM-42: naked like the desc says; removed in after
+		scope:ate_fez_florida_man = { add_character_flag = is_naked }
 	}
 
 	# a: send him to the nearest Lodge
@@ -1550,6 +1553,10 @@ ate_fez_ceremony.1008 = {
 				}
 			}
 		}
+	}
+
+	after = {
+		scope:ate_fez_florida_man = { remove_character_flag = is_naked }
 	}
 }
 

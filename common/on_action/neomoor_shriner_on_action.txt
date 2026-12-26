@@ -53,6 +53,14 @@ neomoor_shriner_birth_handler = {
 on_game_start = {
 	on_actions = {
 		neomoor_shriner_set_initial_culture
+		neomoor_shriner_deactivate_d_mecca
+	}
+}
+
+# D-Mecca (Detroit) starts inactive; ya_shamal_decision activates it
+neomoor_shriner_deactivate_d_mecca = {
+	effect = {
+		faith:shriner = { deactivate_holy_site = detroit_shriner }
 	}
 }
 

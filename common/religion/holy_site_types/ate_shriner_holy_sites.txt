@@ -1,0 +1,10 @@
+﻿# D-Mecca. Works like ATE's charlotte_shriner ("Refound Oasis"): listed in the shriner faith,
+# switched off at game start (neomoor_shriner_on_action.txt), switched on by ya_shamal_decision.
+detroit_shriner = {
+	county = c_detroit
+	character_modifier = {
+		name = holy_site_detroit_shriner_effect_name
+		monthly_piety = 0.5
+		stress_loss_mult = 0.1
+	}
+}

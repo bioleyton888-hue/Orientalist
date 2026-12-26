@@ -1,0 +1,1914 @@
+﻿# FULL COPY of ATE's common/religion/religion_types/00_islam.txt (same path = replaces it completely).
+# Only one line differs: holy_site = detroit_shriner in the shriner faith (look for NEOMOOR EDIT).
+# Why a full copy: activate_holy_site only works on sites already listed in the faith.
+# When ATE changes this file, take its new version and paste the edit back in (SCRUM-39).
+
+islam_religion = {
+	family = rf_abrahamic
+    graphical_faith = islam_religion_gfx
+	#graphical_faith = "islamic_gfx"
+	doctrine = abrahamic_hostility_doctrine
+	doctrine_background_icon = core_tenet_banner_islam.dds
+
+	#Main Group
+	doctrine = doctrine_temporal_head
+	doctrine = doctrine_gender_male_dominated
+	doctrine = doctrine_pluralism_righteous
+	doctrine = doctrine_theocracy_lay_clergy
+	doctrine = doctrine_pilgrimage_encouraged
+
+	#Marriage
+	doctrine = doctrine_polygamy
+	doctrine = doctrine_divorce_approval
+	doctrine = doctrine_bastardry_none
+	doctrine = doctrine_consanguinity_cousins
+	doctrine = ao_doctrine_adoption_reason_common
+	doctrine = ao_doctrine_adoption_relation_any
+
+	#Crimes
+	doctrine = doctrine_homosexuality_shunned
+	doctrine = doctrine_adultery_men_shunned
+	doctrine = doctrine_adultery_women_shunned
+	doctrine = doctrine_kinslaying_accepted
+	doctrine = doctrine_deviancy_shunned
+	doctrine = doctrine_witchcraft_crime
+
+	#Clerical Functions
+	doctrine = doctrine_clerical_function_alms_and_pacification
+	doctrine = doctrine_clerical_gender_male_only
+	doctrine = doctrine_clerical_marriage_allowed
+	doctrine = doctrine_clerical_succession_temporal_fixed_appointment
+	doctrine = doctrine_building_mosque
+	doctrine = doctrine_funeral_stoic
+	
+	# Syncretism
+	doctrine = special_doctrine_is_islamic_faith
+
+	#Coronation tradition
+	doctrine = doctrine_no_anointment
+	
+	doctrine = special_doctrine_apostate
+
+	traits = {
+		virtues = { temperate generous just }
+		sins = { gluttonous greedy arbitrary }
+	}
+
+	reserved_male_names = {
+		Abbas Abdul Abeed Abdullah Abolhassan Abu-Bakr Ahmad Akbar Allahyar Ali Ali-Fay Ali-Kolon Ali-Zalil Babar Badi Badr Baha Bahadur Bakr Baligh Baraa Basim Bassam Bilal Daaim Daanish Dabeer Daher Daim Dayyan Deen Ebrahim Ehsan Fadil Faiz Ghaalib Hasan Hossein Hussayn Huzaifa Ismail Iqbal Kazim Khalid Mahmud Malcom Mehmed Mohammed Muammar Muhammad Muhammed Riz Taimur Talat Zayan Zayn
+	}
+	reserved_female_names = {
+		Aabidah Aaliyah Aisha Amal Amara Aminah Asma Ayesha Ayla Basira Basma Calla Daniyah Eira Fakiha Farah Fatima Halima Imam Khalilah Laila Latifa Mahek Mahira Mona Qamar Rashida Samara Sara Sofi Yara Yasmin Zahra
+	}
+
+	custom_faith_icons = {
+		custom1 custom2 custom3 custom4 custom5 custom6 custom7 custom8 custom9 custom10 custom11 custom12 custom13 custom14 custom15 custom16 custom17 custom18 custom19 custom20 custom21 custom22 custom23 custom24 custom25 custom26 custom27 custom28 custom29 custom30 custom31 custom32 custom33 custom34 custom35 custom36 custom37 custom38 custom39 custom40 custom41 custom42 custom43 custom44 custom45 custom46 custom47 custom48 custom49 custom50 custom51 custom52 custom53 custom54 custom55 custom56 custom57 custom58 custom59 custom60 custom61 custom62 custom63 custom64 custom65 custom66 custom67 custom68 custom69 custom70 custom71 custom72 custom73 custom74 custom75 custom76 custom77 custom78 custom79 custom80 custom81 custom82 custom83 custom84 custom85 custom86 custom87 custom88 custom89 custom90 custom91 custom92 custom93 custom94 custom95 custom96 custom97 custom98 custom99 custom100 custom101 custom102 custom103 custom104 custom105 custom106 custom107 custom108 custom109 custom110 custom111 custom112 custom113 custom114 custom115 custom116 custom117 custom118 custom119 custom120 custom121 custom122 custom123 custom124 custom125 custom126 custom127 custom128 custom129 custom130 custom131 custom132 custom133 custom134 custom135 custom136 custom137 custom138 custom139 custom140 custom141 custom142 custom143 custom144 custom145 custom146 custom147 custom148 custom149 custom150 custom151 custom152 custom153 custom154 custom155 custom156 custom157 custom158 custom159 custom160 custom161 custom162 custom163 custom164 custom165 custom166 custom167 custom168 custom169 custom170 custom171 custom172 custom173 custom174 custom175 custom176 custom177 custom178 custom179 custom180 custom181 custom182 custom183 custom184 custom185 custom186 custom187 custom188 custom189 custom190 custom191 custom192 custom193 custom194 custom195 custom196 custom197 custom198 custom199 custom200 custom201 custom202 custom203 custom204 custom205 custom206 custom207 custom208 custom209 custom210 custom211 custom212 custom213 custom214 custom215 custom216 custom217 custom218 custom219 custom220 custom221 custom222 custom223 custom224 custom225 custom226 custom227 custom228 custom229 custom230 custom231 custom232 custom233 custom234 custom235 custom236 custom237 custom238 custom239 custom240 custom241 custom242 custom243 custom244 custom245 custom246 custom247 custom248 custom249 custom250 custom251 custom252 custom253 custom254 custom255 custom256 custom257 custom258 custom259 custom260 custom261 custom262 custom263 custom264 custom265 custom266 custom267 custom268 custom269 custom270 custom271 custom272 custom273 custom274 custom275 custom276 custom277 custom278 custom279 custom280 custom281 custom282 custom283 custom284 custom285 custom286 custom287 custom288 custom289 custom290 custom291 custom292 custom293 custom294 custom295 custom296 custom297 custom298 custom299 custom300 custom301 custom302 custom303 custom304 custom305 custom306 custom307 custom308 custom309 custom310 custom311 custom312 custom313 custom314 custom315 custom316 custom317
+    }
+
+	holy_order_names = {
+		{ name = "holy_order_mujahideen_of_place" }
+		{ name = "holy_order_warriors_of_the_hadith" }
+		{ name = "holy_order_ghazis_of_place" }
+		{ name = "holy_order_warriors_of_the_wahy" }
+		{ name = "holy_order_sahabi_of_place" }
+		{ name = "holy_order_companions_of_hira" }
+	}
+
+	holy_order_maa = { mujahid }
+
+	localization = {
+		#HighGod
+		HighGodName = islam_high_god_name
+		HighGodNamePossessive = islam_high_god_name_possessive
+		HighGodNameSheHe = CHARACTER_SHEHE_HE
+		HighGodHerselfHimself = CHARACTER_HIMSELF
+		HighGodHerHis = CHARACTER_HERHIS_HIS
+		HighGodNameAlternate = islam_high_god_name_alternate
+		HighGodNameAlternatePossessive = islam_high_god_name_alternate_possessive
+
+		#Creator
+		CreatorName = islam_creator_god_name
+		CreatorNamePossessive = islam_creator_god_name_possessive
+		CreatorSheHe = CHARACTER_SHEHE_HE
+		CreatorHerHis = CHARACTER_HERHIS_HIS
+		CreatorHerHim = CHARACTER_HERHIM_HIM
+
+		#HealthGod
+		HealthGodName = islam_health_god_name
+		HealthGodNamePossessive = islam_health_god_name_possessive
+		HealthGodSheHe = CHARACTER_SHEHE_HE
+		HealthGodHerHis = CHARACTER_HERHIS_HIS
+		HealthGodHerHim = CHARACTER_HERHIM_HIM
+
+		#FertilityGod
+		FertilityGodName = islam_fertility_god_name
+		FertilityGodNamePossessive = islam_fertility_god_name_possessive
+		FertilityGodSheHe = CHARACTER_SHEHE_HE
+		FertilityGodHerHis = CHARACTER_HERHIS_HIS
+		FertilityGodHerHim = CHARACTER_HERHIM_HIM
+
+		#WealthGod
+		WealthGodName = islam_wealth_god_name
+		WealthGodNamePossessive = islam_wealth_god_name_possessive
+		WealthGodSheHe = CHARACTER_SHEHE_HE
+		WealthGodHerHis = CHARACTER_HERHIS_HIS
+		WealthGodHerHim = CHARACTER_HERHIM_HIM
+
+		#HouseholdGod
+		HouseholdGodName = islam_household_god_name
+		HouseholdGodNamePossessive = islam_household_god_name_possessive
+		HouseholdGodSheHe = CHARACTER_SHEHE_HE
+		HouseholdGodHerHis = CHARACTER_HERHIS_HIS
+		HouseholdGodHerHim = CHARACTER_HERHIM_HIM
+
+		#FateGod
+		FateGodName = islam_fate_god_name
+		FateGodNamePossessive = islam_fate_god_name_possessive
+		FateGodSheHe = CHARACTER_SHEHE_HE
+		FateGodHerHis = CHARACTER_HERHIS_HIS
+		FateGodHerHim = CHARACTER_HERHIM_HIM
+
+		#KnowledgeGod
+		KnowledgeGodName = islam_knowledge_god_name
+		KnowledgeGodNamePossessive = islam_knowledge_god_name_possessive
+		KnowledgeGodSheHe = CHARACTER_SHEHE_HE
+		KnowledgeGodHerHis = CHARACTER_HERHIS_HIS
+		KnowledgeGodHerHim = CHARACTER_HERHIM_HIM
+
+		#WarGod
+		WarGodName = islam_war_god_name
+		WarGodNamePossessive = islam_war_god_name_possessive
+		WarGodSheHe = CHARACTER_SHEHE_HE
+		WarGodHerHis = CHARACTER_HERHIS_HIS
+		WarGodHerHim = CHARACTER_HERHIM_HIM
+
+		#TricksterGod
+		TricksterGodName = islam_trickster_god_name
+		TricksterGodNamePossessive = islam_trickster_god_name_possessive
+		TricksterGodSheHe = CHARACTER_SHEHE_HE
+		TricksterGodHerHis = CHARACTER_HERHIS_HIS
+		TricksterGodHerHim = CHARACTER_HERHIM_HIM
+
+		#NightGod
+		NightGodName = islam_night_god_name
+		NightGodNamePossessive = islam_night_god_name_possessive
+		NightGodSheHe = CHARACTER_SHEHE_HE
+		NightGodHerHis = CHARACTER_HERHIS_HIS
+		NightGodHerHim = CHARACTER_HERHIM_HIM
+
+		#WaterGod
+		WaterGodName = islam_water_god_name
+		WaterGodNamePossessive = islam_water_god_name_possessive
+		WaterGodSheHe = CHARACTER_SHEHE_HE
+		WaterGodHerHis = CHARACTER_HERHIS_HIS
+		WaterGodHerHim = CHARACTER_HERHIM_HIM
+
+		PantheonTerm = islam_high_god_name
+		PantheonTermHasHave = pantheon_term_has
+		GoodGodNames = {
+			islam_high_god_name
+			islam_good_god_rahim
+			islam_good_god_the_most_gracious
+			islam_good_god_the_giver_of_peace
+			islam_good_god_the_one
+			islam_good_god_the_prophet
+			islam_good_god_muhammad
+		}
+		DevilName = islam_devil_name
+		DevilNamePossessive = islam_devil_name_possessive
+		DevilSheHe = CHARACTER_SHEHE_HE
+		DevilHerHis = CHARACTER_HERHIS_HIS
+		DevilHerselfHimself = CHARACTER_HIMSELF
+		EvilGodNames = {
+			islam_evil_god_iblis
+		}
+		HouseOfWorship = islam_house_of_worship
+		HouseOfWorshipPlural = islam_house_of_worship_plural
+		ReligiousSymbol = islam_religious_symbol
+		ReligiousText = islam_religious_text
+		ReligiousHeadName = islam_religious_head_title
+		ReligiousHeadTitleName = islam_religious_head_title_name
+		DevoteeMale = islam_devotee
+		DevoteeMalePlural = islam_devotee_plural
+		DevoteeFemale = islam_devotee
+		DevoteeFemalePlural = islam_devotee_plural
+		DevoteeNeuter = islam_devotee
+		DevoteeNeuterPlural = islam_devotee_plural
+		PriestMale = islam_priest
+		PriestMalePlural = islam_priest_plural
+		PriestFemale = islam_priest
+		PriestFemalePlural = islam_priest_plural
+		PriestNeuter = islam_priest
+		PriestNeuterPlural = islam_priest_plural
+		AltPriestTermPlural = islam_priest_alternate_plural
+		BishopMale = islam_bishop
+		BishopMalePlural = islam_bishop_plural
+		BishopFemale = islam_bishop
+		BishopFemalePlural = islam_bishop_plural
+		BishopNeuter = islam_bishop
+		BishopNeuterPlural = islam_bishop_plural
+		DivineRealm = islam_positive_afterlife
+		PositiveAfterLife = islam_positive_afterlife
+		NegativeAfterLife = islam_negative_afterlife
+		DeathDeityName = islam_death_deity_name
+		DeathDeityNamePossessive = islam_death_deity_name_possessive
+		DeathDeitySheHe = CHARACTER_SHEHE_HE
+		DeathDeityHerHis = CHARACTER_HERHIS_HIS
+		DeathDeityHerHim = CHARACTER_HERHIM_HIM
+		WitchGodName = christianity_witchgodname_iblis
+		WitchGodHerHis = CHARACTER_HERHIS_HIS
+		WitchGodSheHe = CHARACTER_SHEHE_HE
+		WitchGodHerHim = CHARACTER_HERHIM_HIM
+		WitchGodMistressMaster = master
+		WitchGodMotherFather = father
+
+
+		GHWName = ghw_jihad
+		GHWNamePlural = ghw_jihads
+	}
+
+	piety_icon_group = "islam"
+
+	faiths = {
+
+		traditionalist = { #Ahl al-Salaf
+			color = { 0 153 0 }
+			icon = ahl_al_hadith
+			
+			graphical_faith = islam_religion_anglo_gfx
+			#religious_head = d_traditionalist
+
+			holy_site = houston
+			holy_site = manhattan
+			holy_site = detroit
+			holy_site = chicago
+			holy_site = los_angeles
+
+			#Tenet:
+			doctrine = tenet_aniconism
+			doctrine = tenet_pastoral_isolation
+			doctrine = tenet_literalism
+			#Divorce allowed
+			doctrine = doctrine_divorce_allowed
+			#Close kin taboo
+			doctrine = doctrine_consanguinity_cousins
+			#All bastards
+			doctrine = doctrine_bastardry_all
+			#Illegal Homosexuality
+			doctrine = doctrine_homosexuality_crime
+			#Adultery is a crime
+			doctrine = doctrine_adultery_men_crime
+			doctrine = doctrine_adultery_women_crime
+			#Kinslaying is illegal
+			doctrine = doctrine_kinslaying_any_dynasty_member_crime
+			#Deviancy is illegal
+			doctrine = doctrine_deviancy_crime
+			#Witchcraft is illegal
+			doctrine = doctrine_witchcraft_crime
+			#Righteous
+			doctrine = doctrine_pluralism_fundamentalist
+			#Pilgrimage
+			doctrine = doctrine_pilgrimage_forbidden
+			#adoption
+			doctrine = ao_doctrine_adoption_reason_illegitimate
+			doctrine = ao_doctrine_adoption_relation_none
+
+			#DOCTRINES:
+			#Traditionalist
+			doctrine = special_doctrine_sunni_denomination
+			doctrine = special_doctrine_renewal_of_the_faith
+
+			#Leadership
+			doctrine = doctrine_no_head
+			doctrine = doctrine_clerical_function_recruitment
+
+			localization = {
+			
+				TricksterGodName = islam_devil_name
+				TricksterGodNamePossessive = islam_devil_name_possessive
+				
+				ReligiousHeadName = traditionalist_religious_head_title
+				ReligiousHeadTitleName = traditionalist_religious_head_title_name
+			}
+		}
+		
+		islahiyyun = { #Ahl al-Qibla
+			color = { 60 140 23 }
+			icon = islahiyyun
+			
+			graphical_faith = islam_religion_anglo_gfx
+			
+			holy_site = toronto
+			holy_site = montreal
+			holy_site = detroit
+			holy_site = manhattan
+			holy_site = ottawa
+			holy_site = chicago
+
+			doctrine = tenet_inter_faith_services
+			doctrine = ifs_override_doctrine # necessary for IFS to function properly
+
+			doctrine = tenet_adaptive
+			doctrine = tenet_mendicant_preachers
+
+			doctrine = special_doctrine_non_denominational_denomination
+			doctrine = special_doctrine_one_ummah
+
+			doctrine = doctrine_adultery_men_shunned
+			doctrine = doctrine_adultery_women_shunned
+			doctrine = doctrine_kinslaying_accepted
+			doctrine = doctrine_deviancy_shunned
+			doctrine = doctrine_pluralism_pluralistic
+			doctrine = doctrine_homosexuality_indifferent
+			doctrine = doctrine_no_head
+			doctrine = doctrine_clerical_gender_male_only
+			doctrine = doctrine_gender_equal
+			doctrine = doctrine_clerical_succession_spiritual_appointment
+			doctrine = doctrine_bastardry_all
+			doctrine = doctrine_monogamy
+			
+			#adoption
+			doctrine = ao_doctrine_adoption_reason_heirless
+			doctrine = ao_doctrine_adoption_relation_any
+			
+			holy_order_names = {
+				{ name = "holy_order_the_circle_of_el_tawhid_juma" }
+				{ name = "holy_order_the_five_nineteen" }
+			}	
+
+			localization = {
+			
+				HighGodNameAlternate = tajdeed_high_god_name_alternate
+				HighGodNameAlternatePossessive = tajdeed_high_god_name_alternate_possessive
+
+				#Creator
+				CreatorName =  ansari_creator_god_name
+				CreatorNamePossessive = ansari_creator_god_name_possessive
+				CreatorSheHe = CHARACTER_SHEHE_HE
+				CreatorHerHis = CHARACTER_HERHIS_HIS
+				CreatorHerHim = CHARACTER_HERHIM_HIM
+
+				#HealthGod
+				HealthGodName = ansari_health_god_name
+				HealthGodNamePossessive = ansari_health_god_name_possessive
+				HealthGodSheHe = CHARACTER_SHEHE_HE
+				HealthGodHerHis = CHARACTER_HERHIS_HIS
+				HealthGodHerHim = CHARACTER_HERHIM_HIM
+
+				#FertilityGod
+				FertilityGodName = ansari_fertility_god_name
+				FertilityGodNamePossessive = ansari_fertility_god_name_possessive
+				FertilityGodSheHe = CHARACTER_SHEHE_HE
+				FertilityGodHerHis = CHARACTER_HERHIS_HIS
+				FertilityGodHerHim = CHARACTER_HERHIM_HIM
+
+				#WealthGod
+				WealthGodName = ansari_wealth_god_name
+				WealthGodNamePossessive = ansari_wealth_god_name_possessive
+				WealthGodSheHe = CHARACTER_SHEHE_HE
+				WealthGodHerHis = CHARACTER_HERHIS_HIS
+				WealthGodHerHim = CHARACTER_HERHIM_HIM
+
+				#HouseholdGod
+				HouseholdGodName = ansari_household_god_name
+				HouseholdGodNamePossessive = ansari_household_god_name_possessive
+				HouseholdGodSheHe = CHARACTER_SHEHE_HE
+				HouseholdGodHerHis = CHARACTER_HERHIS_HIS
+				HouseholdGodHerHim = CHARACTER_HERHIM_HIM
+
+				#FateGod
+				FateGodName = ansari_fate_god_name
+				FateGodNamePossessive = ansari_fate_god_name_possessive
+				FateGodSheHe = CHARACTER_SHEHE_HE
+				FateGodHerHis = CHARACTER_HERHIS_HIS
+				FateGodHerHim = CHARACTER_HERHIM_HIM
+
+				#KnowledgeGod
+				KnowledgeGodName = ansari_knowledge_god_name
+				KnowledgeGodNamePossessive = ansari_knowledge_god_name_possessive
+				KnowledgeGodSheHe = CHARACTER_SHEHE_HE
+				KnowledgeGodHerHis = CHARACTER_HERHIS_HIS
+				KnowledgeGodHerHim = CHARACTER_HERHIM_HIM
+
+				#WarGod
+				WarGodName = ansari_war_god_name
+				WarGodNamePossessive = ansari_war_god_name_possessive
+				WarGodSheHe = CHARACTER_SHEHE_HE
+				WarGodHerHis = CHARACTER_HERHIS_HIS
+				WarGodHerHim = CHARACTER_HERHIM_HIM
+
+				#TricksterGod
+				TricksterGodName = ansari_trickster_god_name
+				TricksterGodNamePossessive = ansari_trickster_god_name_possessive
+				TricksterGodSheHe = CHARACTER_SHEHE_HE
+				TricksterGodHerHis = CHARACTER_HERHIS_HIS
+				TricksterGodHerHim = CHARACTER_HERHIM_HIM
+
+				#NightGod
+				NightGodName = ansari_night_god_name
+				NightGodNamePossessive = ansari_night_god_name_possessive
+				NightGodSheHe = CHARACTER_SHEHE_HE
+				NightGodHerHis = CHARACTER_HERHIS_HIS
+				NightGodHerHim = CHARACTER_HERHIM_HIM
+
+				#WaterGod
+				WaterGodName = ansari_water_god_name
+				WaterGodNamePossessive = ansari_water_god_name_possessive
+				WaterGodSheHe = CHARACTER_SHEHE_HE
+				WaterGodHerHis = CHARACTER_HERHIS_HIS
+				WaterGodHerHim = CHARACTER_HERHIM_HIM
+				
+				#Pantheon and Devil
+				PantheonTerm = ansari_pantheon_term
+				PantheonTermHasHave = pantheon_term_have
+				GoodGodNames = {
+					ansari_night_god_name
+					ansari_war_god_name
+					ansari_knowledge_god_name
+					ansari_high_god_name
+					ansari_wealth_god_name
+					ansari_fate_god_name
+					ansari_fertility_god_name
+				}
+				DevilName = ansari_devil_name
+				DevilNamePossessive = ansari_devil_name_possessive
+				DevilSheHe = CHARACTER_SHEHE_HE
+				DevilHerHis = CHARACTER_HERHIS_HIS
+				DevilHerselfHimself = CHARACTER_HIMSELF
+				WitchGodName = ansari_witch_god_name
+				WitchGodSheHe = CHARACTER_SHEHE_HE
+				WitchGodHerHis = CHARACTER_HERHIS_HIS
+				WitchGodHerHim = CHARACTER_HERHIM_HIM
+				EvilGodNames = {
+					ansari_devil_name
+					ansari_witch_god_name
+				}
+				WitchGodMistressMaster = master
+				WitchGodMotherFather = father
+
+			}
+		}
+
+		ahmadiyya = {
+			color = { 45 123 40 }
+			icon = ahmadiyya
+			
+			graphical_faith = islam_religion_anglo_gfx
+			
+			holy_site = vancouver
+			holy_site = chicago
+			holy_site = saskatoon
+			holy_site = washington
+			holy_site = calgary_sikh
+
+			doctrine = tenet_adaptive
+			doctrine = tenet_mendicant_preachers
+			doctrine = tenet_dharmic_pacifism
+			
+			doctrine = special_doctrine_ahmadi_denomination
+
+			doctrine = doctrine_gender_equal
+			doctrine = doctrine_divorce_allowed
+			doctrine = doctrine_bastardry_all
+			doctrine = ao_doctrine_adoption_reason_heirless
+			doctrine = ao_doctrine_adoption_relation_family
+			doctrine = doctrine_homosexuality_crime
+			doctrine = doctrine_kinslaying_any_dynasty_member_crime
+			doctrine = doctrine_pluralism_pluralistic
+			doctrine = doctrine_clerical_succession_temporal_appointment
+			
+			holy_order_names = {
+				{ name = "holy_order_the_lions_of_ahmad" }
+			}
+			religious_head = d_ahmadiyya
+			localization = {
+			
+				#HighGod
+				HighGodName = ahmadiyya_high_god_name
+				HighGodNamePossessive = ahmadiyya_high_god_name_possessive
+				HighGodNameSheHe = CHARACTER_SHEHE_HE
+				HighGodHerselfHimself = CHARACTER_HIMSELF
+				HighGodHerHis = CHARACTER_HERHIS_HIS
+
+				#Creator
+				CreatorName =  ahmadiyya_creator_god_name
+				CreatorNamePossessive = ahmadiyya_creator_god_name_possessive
+				CreatorSheHe = CHARACTER_SHEHE_HE
+				CreatorHerHis = CHARACTER_HERHIS_HIS
+				CreatorHerHim = CHARACTER_HERHIM_HIM
+
+				#HealthGod
+				HealthGodName = ahmadiyya_health_god_name
+				HealthGodNamePossessive = ahmadiyya_health_god_name_possessive
+				HealthGodSheHe = CHARACTER_SHEHE_HE
+				HealthGodHerHis = CHARACTER_HERHIS_HIS
+				HealthGodHerHim = CHARACTER_HERHIM_HIM
+
+				#FertilityGod
+				FertilityGodName = ahmadiyya_fertility_god_name
+				FertilityGodNamePossessive = ahmadiyya_fertility_god_name_possessive
+				FertilityGodSheHe = CHARACTER_SHEHE_HE
+				FertilityGodHerHis = CHARACTER_HERHIS_HIS
+				FertilityGodHerHim = CHARACTER_HERHIM_HIM
+
+				#WealthGod
+				WealthGodName = ahmadiyya_wealth_god_name
+				WealthGodNamePossessive = ahmadiyya_wealth_god_name_possessive
+				WealthGodSheHe = CHARACTER_SHEHE_HE
+				WealthGodHerHis = CHARACTER_HERHIS_HIS
+				WealthGodHerHim = CHARACTER_HERHIM_HIM
+
+				#HouseholdGod
+				HouseholdGodName = ahmadiyya_household_god_name
+				HouseholdGodNamePossessive = ahmadiyya_household_god_name_possessive
+				HouseholdGodSheHe = CHARACTER_SHEHE_HE
+				HouseholdGodHerHis = CHARACTER_HERHIS_HIS
+				HouseholdGodHerHim = CHARACTER_HERHIM_HIM
+
+				#FateGod
+				FateGodName = ahmadiyya_fate_god_name
+				FateGodNamePossessive = ahmadiyya_fate_god_name_possessive
+				FateGodSheHe = CHARACTER_SHEHE_HE
+				FateGodHerHis = CHARACTER_HERHIS_HIS
+				FateGodHerHim = CHARACTER_HERHIM_HIM
+
+				#KnowledgeGod
+				KnowledgeGodName = ahmadiyya_knowledge_god_name
+				KnowledgeGodNamePossessive = ahmadiyya_knowledge_god_name_possessive
+				KnowledgeGodSheHe = CHARACTER_SHEHE_HE
+				KnowledgeGodHerHis = CHARACTER_HERHIS_HIS
+				KnowledgeGodHerHim = CHARACTER_HERHIM_HIM
+
+				#WarGod
+				WarGodName = ahmadiyya_war_god_name
+				WarGodNamePossessive = ahmadiyya_war_god_name_possessive
+				WarGodSheHe = CHARACTER_SHEHE_HE
+				WarGodHerHis = CHARACTER_HERHIS_HIS
+				WarGodHerHim = CHARACTER_HERHIM_HIM
+
+				#TricksterGod
+				TricksterGodName = ahmadiyya_trickster_god_name
+				TricksterGodNamePossessive = ahmadiyya_trickster_god_name_possessive
+				TricksterGodSheHe = CHARACTER_SHEHE_HE
+				TricksterGodHerHis = CHARACTER_HERHIS_HIS
+				TricksterGodHerHim = CHARACTER_HERHIM_HIM
+
+				#NightGod
+				NightGodName = ahmadiyya_night_god_name
+				NightGodNamePossessive = ahmadiyya_night_god_name_possessive
+				NightGodSheHe = CHARACTER_SHEHE_HE
+				NightGodHerHis = CHARACTER_HERHIS_HIS
+				NightGodHerHim = CHARACTER_HERHIM_HIM
+
+				#WaterGod
+				WaterGodName = ahmadiyya_water_god_name
+				WaterGodNamePossessive = ahmadiyya_water_god_name_possessive
+				WaterGodSheHe = CHARACTER_SHEHE_HE
+				WaterGodHerHis = CHARACTER_HERHIS_HIS
+				WaterGodHerHim = CHARACTER_HERHIM_HIM
+
+				#Pantheon and Devil
+				PantheonTerm = pantheon_allah_and_his_servants
+				PantheonTermHasHave = pantheon_term_have
+				GoodGodNames = {
+					ahmadiyya_high_god_name
+					ahmadiyya_creator_god_name
+					ahmadiyya_health_god_name
+					ahmadiyya_household_god_name
+					ahmadiyya_fertility_god_name
+					ahmadiyya_wealth_god_name
+					ahmadiyya_fate_god_name
+					ahmadiyya_knowledge_god_name
+					ahmadiyya_war_god_name
+					ahmadiyya_night_god_name
+					ahmadiyya_water_god_name
+					ahmadiyya_death_deity_name
+				}
+				DevilName = ahmadiyya_devil_name
+				DevilNamePossessive = ahmadiyya_devil_name_possessive
+				DevilSheHe = CHARACTER_SHEHE_HE
+				DevilHerHis = CHARACTER_HERHIS_HIS
+				DevilHerselfHimself = CHARACTER_HIMSELF
+				EvilGodNames = {
+					ahmadiyya_devil_name
+				}
+				#Names
+				ReligiousHeadName = ahmadiyya_religious_head_title
+				ReligiousHeadTitleName = ahmadiyya_religious_head_title_name
+				ReligiousSymbol = ahmadiyya_religious_symbol
+				DevoteeMale = ahmadiyya_devotee
+				DevoteeMalePlural = ahmadiyya_devotee_plural
+				DevoteeFemale = ahmadiyya_devotee
+				DevoteeFemalePlural = ahmadiyya_devotee_plural
+				DevoteeNeuter = ahmadiyya_devotee
+				DevoteeNeuterPlural = ahmadiyya_devotee_plural
+				PriestMale = ahmadiyya_priest
+				PriestMalePlural = ahmadiyya_priest_plural
+				PriestFemale = ahmadiyya_priest
+				PriestFemalePlural = ahmadiyya_priest_plural
+				PriestNeuter = ahmadiyya_priest
+				PriestNeuterPlural = ahmadiyya_priest_plural
+				BishopMale = ahmadiyya_priest
+				BishopMalePlural = ahmadiyya_priest_plural
+				BishopFemale = ahmadiyya_priest
+				BishopFemalePlural = ahmadiyya_priest_plural
+				BishopNeuter = ahmadiyya_priest
+				BishopNeuterPlural = ahmadiyya_priest_plural
+
+				#Afterlife
+				DivineRealm = ahmadiyya_divine_realm
+				PositiveAfterLife = ahmadiyya_positive_afterlife
+				NegativeAfterLife = ahmadiyya_negative_afterlife
+				DeathDeityName = ahmadiyya_death_deity_name
+				DeathDeityNamePossessive = ahmadiyya_death_deity_name_possessive
+				DeathDeitySheHe = CHARACTER_SHEHE_HE
+				DeathDeityHerHis = CHARACTER_HERHIS_HIS
+				DeathDeityHerHim = CHARACTER_HERHIM_HIM
+				WitchGodName = ahmadiyya_witch_god_name
+				WitchGodHerHis = CHARACTER_HERHIS_HIS
+				WitchGodSheHe = CHARACTER_SHEHE_HE
+				WitchGodHerHim = CHARACTER_HERHIM_HIM
+				WitchGodMistressMaster = master
+				WitchGodMotherFather = father
+
+			}
+			
+		}
+
+		alawi = {
+			color = { 122 114 75 }
+			icon = alawi
+			
+			graphical_faith = islam_religion_latam_gfx
+			
+			holy_site = buenos_aires
+			holy_site = san_miguel_de_tucuman
+			holy_site = rosario
+			holy_site = villa_union
+			holy_site = junin
+
+			doctrine = tenet_christian_syncretism
+			doctrine = tenet_esotericism
+			doctrine = tenet_pentarchy
+
+			doctrine = special_doctrine_opt_out_denomination
+			doctrine = special_doctrine_manifestation_of_meaning
+
+			doctrine = doctrine_kinslaying_extended_family_crime
+			doctrine = doctrine_monogamy
+			doctrine = doctrine_spiritual_head
+			doctrine = ao_doctrine_adoption_reason_illegitimate
+			doctrine = ao_doctrine_adoption_relation_none
+			doctrine = doctrine_clerical_succession_spiritual_fixed_appointment
+			doctrine = doctrine_pilgrimage_mandatory #To set to Rosario
+
+			doctrine = doctrine_divorce_allowed
+			doctrine = doctrine_adultery_men_crime
+			doctrine = doctrine_adultery_women_crime
+
+			
+			localization = {
+
+				#WarGod
+				WarGodName = alawi_war_god_name
+				WarGodNamePossessive = alawi_war_god_name_possessive
+				WarGodSheHe = CHARACTER_SHEHE_HE
+				WarGodHerHim = CHARACTER_HERHIM_HIM
+				WarGodHerHis = CHARACTER_HERHIS_HIS
+
+				#HealthGod
+				HealthGodName = alawi_household_god_name
+				HealthGodNamePossessive = alawi_household_god_name_possessive
+				HealthGodSheHe = CHARACTER_SHEHE_HE
+				HealthGodHerHis = CHARACTER_HERHIS_HIS
+				HealthGodHerHim = CHARACTER_HERHIM_HIM
+
+				#FertilityGod
+				FertilityGodName = alawi_household_god_name
+				FertilityGodNamePossessive = alawi_household_god_name_possessive
+				FertilityGodSheHe = CHARACTER_SHEHE_HE
+				FertilityGodHerHis = CHARACTER_HERHIS_HIS
+				FertilityGodHerHim = CHARACTER_HERHIM_HIM
+
+				#WealthGod
+				WealthGodName = alawi_household_god_name
+				WealthGodNamePossessive = alawi_household_god_name_possessive
+				WealthGodSheHe = CHARACTER_SHEHE_HE
+				WealthGodHerHis = CHARACTER_HERHIS_HIS
+				WealthGodHerHim = CHARACTER_HERHIM_HIM
+
+				#HouseholdGod
+				HouseholdGodName = alawi_household_god_name
+				HouseholdGodNamePossessive = alawi_household_god_name_possessive
+				HouseholdGodSheHe = CHARACTER_SHEHE_HE
+				HouseholdGodHerHis = CHARACTER_HERHIS_HIS
+				HouseholdGodHerHim = CHARACTER_HERHIM_HIM
+
+				#FateGod
+				FateGodName = alawi_fate_god_name
+				FateGodNamePossessive = alawi_fate_god_name_possessive
+				FateGodSheHe = CHARACTER_SHEHE_HE
+				FateGodHerHis = CHARACTER_HERHIS_HIS
+				FateGodHerHim = CHARACTER_HERHIM_HIM
+
+				#KnowledgeGod
+				KnowledgeGodName = alawi_knowledge_god_name
+				KnowledgeGodNamePossessive = alawi_knowledge_god_name_possessive
+				KnowledgeGodSheHe = CHARACTER_SHEHE_HE
+				KnowledgeGodHerHis = CHARACTER_HERHIS_HIS
+				KnowledgeGodHerHim = CHARACTER_HERHIM_HIM
+
+				#TricksterGod
+				TricksterGodName = alawi_trickster_god_name
+				TricksterGodNamePossessive = alawi_trickster_god_name_possessive
+				TricksterGodSheHe = CHARACTER_SHEHE_HE
+				TricksterGodHerHis = CHARACTER_HERHIS_HIS
+				TricksterGodHerHim = CHARACTER_HERHIM_HIM
+
+				#NightGod
+				NightGodName = alawi_trickster_god_name
+				NightGodNamePossessive = alawi_trickster_god_name_possessive
+				NightGodSheHe = CHARACTER_SHEHE_HE
+				NightGodHerHis = CHARACTER_HERHIS_HIS
+				NightGodHerHim = CHARACTER_HERHIM_HIM
+
+				ReligiousHeadName = alawi_religious_head_title
+				ReligiousHeadTitleName = alawi_religious_head_title_name
+				ReligiousSymbol = ansari_religious_symbol
+				DevoteeMale = alawi_devotee
+				DevoteeMalePlural = alawi_devotee_plural
+				DevoteeFemale = alawi_devotee
+				DevoteeFemalePlural = alawi_devotee_plural
+				DevoteeNeuter = alawi_devotee
+				DevoteeNeuterPlural = alawi_devotee_plural
+				PriestMale = alawi_priest
+				PriestMalePlural = alawi_priest_plural
+				PriestFemale = alawi_priest_female
+				PriestFemalePlural = alawi_priest_female_plural
+				PriestNeuter = alawi_priest
+				PriestNeuterPlural = alawi_priest_plural
+				AltPriestTermPlural = islam_priest_alternate_plural
+				BishopMale = alawi_priest
+				BishopMalePlural = alawi_priest_plural
+				BishopFemale = alawi_priest
+				BishopFemalePlural = alawi_priest_plural
+				BishopNeuter = alawi_priest
+				BishopNeuterPlural = alawi_priest_plural
+			}
+		}
+		
+		hosayni = {
+			color = { 122 114 75 }
+			icon = hosayni
+			
+			graphical_faith = islam_religion_anglo_gfx
+			
+			holy_site = kingston
+			holy_site = belize
+			holy_site = paramaribo
+			holy_site = naparima
+			holy_site = georgetown
+
+			doctrine = tenet_inter_faith_services
+			doctrine = ifs_override_doctrine # necessary for IFS to function properly
+			doctrine = tenet_liberty_or_death
+			doctrine = tenet_ritual_hospitality
+
+			doctrine = special_doctrine_shia_denomination_jafari
+			doctrine = special_doctrine_the_hidden_guide
+
+			doctrine = doctrine_kinslaying_extended_family_crime
+			doctrine = doctrine_pluralism_pluralistic
+			doctrine = doctrine_no_head
+			doctrine = doctrine_funeral_water_burial
+			
+			localization = {
+				HouseholdGodName = hosayni_household_god_name
+				HouseholdGodNamePossessive = hosayni_household_god_name_possessive
+				HouseholdGodSheHe = CHARACTER_SHEHE_HE
+				HouseholdGodHerHis = CHARACTER_HERHIS_HIS
+				HouseholdGodHerHim = CHARACTER_HERHIM_HIM
+				WaterGodName = hosayni_water_god_name
+				WaterGodNamePossessive = hosayni_water_god_name_possessive
+				WaterGodSheHe = CHARACTER_SHEHE_HE
+				WaterGodHerHis = CHARACTER_HERHIS_HIS
+				WaterGodHerHim = CHARACTER_HERHIM_HIM
+			}
+		}
+		
+		ansari = { #Ithna'Ashariyya
+			color = { 24 125 54 }
+			icon = Ansari
+			
+			graphical_faith = islam_religion_anglo_gfx
+			
+			holy_site = toronto
+			holy_site = detroit
+			holy_site = manhattan
+			holy_site = chicago
+			holy_site = los_angeles
+
+			#Tenet:
+			doctrine = tenet_esotericism
+			doctrine = tenet_false_conversion_sanction
+			doctrine = tenet_legalism
+			#Divorce allowed
+			doctrine = doctrine_divorce_allowed
+			#Close kin taboo
+			doctrine = doctrine_consanguinity_cousins
+			#All bastards
+			doctrine = doctrine_bastardry_all
+			#Illegal Homosexuality
+			doctrine = doctrine_homosexuality_crime
+			#Adultery is a crime
+			doctrine = doctrine_adultery_men_crime
+			doctrine = doctrine_adultery_women_crime
+			#Kinslaying is illegal
+			doctrine = doctrine_kinslaying_any_dynasty_member_crime
+			#Deviancy is illegal
+			doctrine = doctrine_deviancy_crime
+			#Witchcraft is illegal
+			doctrine = doctrine_witchcraft_crime
+			#Righteous
+			#adoption
+			doctrine = ao_doctrine_adoption_reason_heirless
+			doctrine = ao_doctrine_adoption_relation_lowerborn
+
+			#DOCTRINES:
+			doctrine = special_doctrine_shia_denomination_jafari
+			doctrine = special_doctrine_the_hidden_guide
+
+			#Leadership
+			doctrine = doctrine_temporal_head
+
+			localization = {
+				#HighGod
+				HighGodName = ansari_high_god_name
+				HighGodNamePossessive = ansari_high_god_name_possessive
+				HighGodNameSheHe = CHARACTER_SHEHE_HE
+				HighGodHerselfHimself = CHARACTER_HIMSELF
+				HighGodHerHis = CHARACTER_HERHIS_HIS
+
+				#Creator
+				CreatorName =  ansari_creator_god_name
+				CreatorNamePossessive = ansari_creator_god_name_possessive
+				CreatorSheHe = CHARACTER_SHEHE_HE
+				CreatorHerHis = CHARACTER_HERHIS_HIS
+				CreatorHerHim = CHARACTER_HERHIM_HIM
+
+				#HealthGod
+				HealthGodName = ansari_health_god_name
+				HealthGodNamePossessive = ansari_health_god_name_possessive
+				HealthGodSheHe = CHARACTER_SHEHE_HE
+				HealthGodHerHis = CHARACTER_HERHIS_HIS
+				HealthGodHerHim = CHARACTER_HERHIM_HIM
+
+				#FertilityGod
+				FertilityGodName = ansari_fertility_god_name
+				FertilityGodNamePossessive = ansari_fertility_god_name_possessive
+				FertilityGodSheHe = CHARACTER_SHEHE_HE
+				FertilityGodHerHis = CHARACTER_HERHIS_HIS
+				FertilityGodHerHim = CHARACTER_HERHIM_HIM
+
+				#WealthGod
+				WealthGodName = ansari_wealth_god_name
+				WealthGodNamePossessive = ansari_wealth_god_name_possessive
+				WealthGodSheHe = CHARACTER_SHEHE_HE
+				WealthGodHerHis = CHARACTER_HERHIS_HIS
+				WealthGodHerHim = CHARACTER_HERHIM_HIM
+
+				#HouseholdGod
+				HouseholdGodName = ansari_household_god_name
+				HouseholdGodNamePossessive = ansari_household_god_name_possessive
+				HouseholdGodSheHe = CHARACTER_SHEHE_HE
+				HouseholdGodHerHis = CHARACTER_HERHIS_HIS
+				HouseholdGodHerHim = CHARACTER_HERHIM_HIM
+
+				#FateGod
+				FateGodName = ansari_fate_god_name
+				FateGodNamePossessive = ansari_fate_god_name_possessive
+				FateGodSheHe = CHARACTER_SHEHE_HE
+				FateGodHerHis = CHARACTER_HERHIS_HIS
+				FateGodHerHim = CHARACTER_HERHIM_HIM
+
+				#KnowledgeGod
+				KnowledgeGodName = ansari_knowledge_god_name
+				KnowledgeGodNamePossessive = ansari_knowledge_god_name_possessive
+				KnowledgeGodSheHe = CHARACTER_SHEHE_HE
+				KnowledgeGodHerHis = CHARACTER_HERHIS_HIS
+				KnowledgeGodHerHim = CHARACTER_HERHIM_HIM
+
+				#WarGod
+				WarGodName = ansari_war_god_name
+				WarGodNamePossessive = ansari_war_god_name_possessive
+				WarGodSheHe = CHARACTER_SHEHE_HE
+				WarGodHerHis = CHARACTER_HERHIS_HIS
+				WarGodHerHim = CHARACTER_HERHIM_HIM
+
+				#TricksterGod
+				TricksterGodName = ansari_trickster_god_name
+				TricksterGodNamePossessive = ansari_trickster_god_name_possessive
+				TricksterGodSheHe = CHARACTER_SHEHE_HE
+				TricksterGodHerHis = CHARACTER_HERHIS_HIS
+				TricksterGodHerHim = CHARACTER_HERHIM_HIM
+
+				#NightGod
+				NightGodName = ansari_night_god_name
+				NightGodNamePossessive = ansari_night_god_name_possessive
+				NightGodSheHe = CHARACTER_SHEHE_HE
+				NightGodHerHis = CHARACTER_HERHIS_HIS
+				NightGodHerHim = CHARACTER_HERHIM_HIM
+
+				#WaterGod
+				WaterGodName = ansari_water_god_name
+				WaterGodNamePossessive = ansari_water_god_name_possessive
+				WaterGodSheHe = CHARACTER_SHEHE_HE
+				WaterGodHerHis = CHARACTER_HERHIS_HIS
+				WaterGodHerHim = CHARACTER_HERHIM_HIM
+				
+				#Pantheon and Devil
+				PantheonTerm = ansari_pantheon_term
+				PantheonTermHasHave = pantheon_term_have
+				GoodGodNames = {
+					ansari_night_god_name
+					ansari_war_god_name
+					ansari_knowledge_god_name
+					ansari_high_god_name
+					ansari_wealth_god_name
+					ansari_fate_god_name
+					ansari_fertility_god_name
+				}
+				DevilName = ansari_devil_name
+				DevilNamePossessive = ansari_devil_name_possessive
+				DevilSheHe = CHARACTER_SHEHE_HE
+				DevilHerHis = CHARACTER_HERHIS_HIS
+				DevilHerselfHimself = CHARACTER_HIMSELF
+				WitchGodName = ansari_witch_god_name
+				WitchGodSheHe = CHARACTER_SHEHE_HE
+				WitchGodHerHis = CHARACTER_HERHIS_HIS
+				WitchGodHerHim = CHARACTER_HERHIM_HIM
+				EvilGodNames = {
+					ansari_devil_name
+					ansari_witch_god_name
+				}
+				ReligiousHeadName = ansari_religious_head_title
+				ReligiousHeadTitleName = ansari_religious_head_title_name
+				PriestMale = islam_shia_priest
+				PriestMalePlural = islam_shia_priest_plural
+				PriestFemale = islam_shia_priest
+				PriestFemalePlural = islam_shia_priest_plural
+				PriestNeuter = islam_shia_priest
+				PriestNeuterPlural = islam_shia_priest_plural
+				BishopMale = ansari_bishop
+				BishopMalePlural = ansari_bishop_plural
+				BishopFemale = ansari_bishop
+				BishopFemalePlural = ansari_bishop_plural
+				BishopNeuter = ansari_bishop
+				BishopNeuterPlural = ansari_bishop_plural
+				ReligiousSymbol = ansari_religious_symbol
+			}
+		}
+		
+		nizari = { #Nizari Ismailism
+			color = { 145 190 80 }
+			icon = nizari
+			
+			graphical_faith = islam_religion_anglo_gfx
+			
+			holy_site = ottawa
+			holy_site = calgary_sikh
+			holy_site = toronto
+			holy_site = houston
+			holy_site = los_angeles
+			holy_site = atlanta_shriner
+			
+			religious_head = d_ismaili
+
+			#Tenet:
+			doctrine = tenet_openmindedness
+			doctrine = tenet_tithe
+			doctrine = tenet_no_mind
+			#Main Group
+			doctrine = doctrine_spiritual_head
+			doctrine = doctrine_gender_equal
+			doctrine = doctrine_theocracy_spiritual_clergy
+
+			#Marriage
+			doctrine = doctrine_monogamy
+			doctrine = doctrine_divorce_allowed
+			doctrine = ao_doctrine_adoption_reason_heirless
+			doctrine = ao_doctrine_adoption_relation_lowerborn
+
+			#Crimes
+			doctrine = doctrine_adultery_men_crime
+			doctrine = doctrine_adultery_women_crime
+			doctrine = doctrine_witchcraft_crime
+
+			#Clerical Functions
+			doctrine = doctrine_clerical_gender_either
+			doctrine = doctrine_clerical_succession_spiritual_appointment
+			#adoption
+			doctrine = ao_doctrine_adoption_reason_heirless
+			doctrine = ao_doctrine_adoption_relation_lowerborn
+
+			#DOCTRINES:
+			doctrine = special_doctrine_shia_denomination_ismaili
+			doctrine = special_doctrine_the_hidden_guide
+
+			localization = {
+				#HighGod
+				HighGodName = ansari_high_god_name
+				HighGodNamePossessive = ansari_high_god_name_possessive
+				HighGodNameSheHe = CHARACTER_SHEHE_HE
+				HighGodHerselfHimself = CHARACTER_HIMSELF
+				HighGodHerHis = CHARACTER_HERHIS_HIS
+
+				#Creator
+				CreatorName =  ansari_creator_god_name
+				CreatorNamePossessive = ansari_creator_god_name_possessive
+				CreatorSheHe = CHARACTER_SHEHE_HE
+				CreatorHerHis = CHARACTER_HERHIS_HIS
+				CreatorHerHim = CHARACTER_HERHIM_HIM
+
+				#HealthGod
+				HealthGodName = ansari_health_god_name
+				HealthGodNamePossessive = ansari_health_god_name_possessive
+				HealthGodSheHe = CHARACTER_SHEHE_HE
+				HealthGodHerHis = CHARACTER_HERHIS_HIS
+				HealthGodHerHim = CHARACTER_HERHIM_HIM
+
+				#FertilityGod
+				FertilityGodName = ansari_fertility_god_name
+				FertilityGodNamePossessive = ansari_fertility_god_name_possessive
+				FertilityGodSheHe = CHARACTER_SHEHE_HE
+				FertilityGodHerHis = CHARACTER_HERHIS_HIS
+				FertilityGodHerHim = CHARACTER_HERHIM_HIM
+
+				#WealthGod
+				WealthGodName = ansari_wealth_god_name
+				WealthGodNamePossessive = ansari_wealth_god_name_possessive
+				WealthGodSheHe = CHARACTER_SHEHE_HE
+				WealthGodHerHis = CHARACTER_HERHIS_HIS
+				WealthGodHerHim = CHARACTER_HERHIM_HIM
+
+				#HouseholdGod
+				HouseholdGodName = ansari_household_god_name
+				HouseholdGodNamePossessive = ansari_household_god_name_possessive
+				HouseholdGodSheHe = CHARACTER_SHEHE_HE
+				HouseholdGodHerHis = CHARACTER_HERHIS_HIS
+				HouseholdGodHerHim = CHARACTER_HERHIM_HIM
+
+				#FateGod
+				FateGodName = ansari_fate_god_name
+				FateGodNamePossessive = ansari_fate_god_name_possessive
+				FateGodSheHe = CHARACTER_SHEHE_HE
+				FateGodHerHis = CHARACTER_HERHIS_HIS
+				FateGodHerHim = CHARACTER_HERHIM_HIM
+
+				#KnowledgeGod
+				KnowledgeGodName = ansari_knowledge_god_name
+				KnowledgeGodNamePossessive = ansari_knowledge_god_name_possessive
+				KnowledgeGodSheHe = CHARACTER_SHEHE_HE
+				KnowledgeGodHerHis = CHARACTER_HERHIS_HIS
+				KnowledgeGodHerHim = CHARACTER_HERHIM_HIM
+
+				#WarGod
+				WarGodName = ansari_war_god_name
+				WarGodNamePossessive = ansari_war_god_name_possessive
+				WarGodSheHe = CHARACTER_SHEHE_HE
+				WarGodHerHis = CHARACTER_HERHIS_HIS
+				WarGodHerHim = CHARACTER_HERHIM_HIM
+
+				#TricksterGod
+				TricksterGodName = ansari_trickster_god_name
+				TricksterGodNamePossessive = ansari_trickster_god_name_possessive
+				TricksterGodSheHe = CHARACTER_SHEHE_HE
+				TricksterGodHerHis = CHARACTER_HERHIS_HIS
+				TricksterGodHerHim = CHARACTER_HERHIM_HIM
+
+				#NightGod
+				NightGodName = ansari_night_god_name
+				NightGodNamePossessive = ansari_night_god_name_possessive
+				NightGodSheHe = CHARACTER_SHEHE_HE
+				NightGodHerHis = CHARACTER_HERHIS_HIS
+				NightGodHerHim = CHARACTER_HERHIM_HIM
+
+				#WaterGod
+				WaterGodName = ansari_water_god_name
+				WaterGodNamePossessive = ansari_water_god_name_possessive
+				WaterGodSheHe = CHARACTER_SHEHE_HE
+				WaterGodHerHis = CHARACTER_HERHIS_HIS
+				WaterGodHerHim = CHARACTER_HERHIM_HIM
+				
+				#Pantheon and Devil
+				PantheonTerm = ansari_pantheon_term
+				PantheonTermHasHave = pantheon_term_have
+				GoodGodNames = {
+					ansari_night_god_name
+					ansari_war_god_name
+					ansari_knowledge_god_name
+					ansari_high_god_name
+					ansari_wealth_god_name
+					ansari_fate_god_name
+					ansari_fertility_god_name
+				}
+				DevilName = ansari_devil_name
+				DevilNamePossessive = ansari_devil_name_possessive
+				DevilSheHe = CHARACTER_SHEHE_HE
+				DevilHerHis = CHARACTER_HERHIS_HIS
+				DevilHerselfHimself = CHARACTER_HIMSELF
+				WitchGodName = ansari_witch_god_name
+				WitchGodSheHe = CHARACTER_SHEHE_HE
+				WitchGodHerHis = CHARACTER_HERHIS_HIS
+				WitchGodHerHim = CHARACTER_HERHIM_HIM
+				EvilGodNames = {
+					ansari_devil_name
+					ansari_witch_god_name
+				}
+				ReligiousHeadName = nizari_religious_head_title
+				ReligiousHeadTitleName = nizari_religious_head_title_name
+				PriestMale = islam_nizari_priest_male
+				PriestMalePlural = islam_nizari_male_plural
+				PriestFemale = islam_nizari_priest_female
+				PriestFemalePlural = islam_nizari_priest_female_plural
+				PriestNeuter = islam_nizari_priest_male
+				PriestNeuterPlural = islam_shia_priest_male_plural
+				BishopMale = nizari_bishop_male
+				BishopMalePlural = nizari_bishop_male_plural
+				BishopFemale = nizari_bishop_female
+				BishopFemalePlural = nizari_bishop_female_plural
+				BishopNeuter = nizari_bishop_male
+				BishopNeuterPlural = nizari_bishop_male_plural
+				ReligiousSymbol = ansari_religious_symbol
+			}
+		}
+		
+		dhahabi = { #Jama’at al-Tajdeed
+			color = { 10 153 110 }
+
+			icon = dhababi
+			
+			graphical_faith = islam_religion_anglo_gfx
+
+			holy_site = chicago
+			holy_site = manhattan
+			holy_site = detroit
+			holy_site = buenos_aires
+			holy_site = foz_do_iguacu
+			holy_site = orange
+			holy_site = toronto
+
+			#Tenet:
+			doctrine = tenet_alexandrian_catechism
+			doctrine = tenet_inner_journey
+			doctrine = tenet_mendicant_preachers
+
+			#Main Group
+			doctrine = doctrine_temporal_head
+			doctrine = doctrine_theocracy_lay_clergy
+			doctrine = doctrine_no_head
+
+			#Marriage
+			doctrine = doctrine_polygamy
+			doctrine = doctrine_divorce_approval
+			doctrine = doctrine_bastardry_all
+			doctrine = doctrine_consanguinity_cousins
+			doctrine = ao_doctrine_adoption_reason_heirless
+			doctrine = ao_doctrine_adoption_relation_family
+
+			#Crimes
+			doctrine = doctrine_adultery_men_shunned
+			doctrine = doctrine_adultery_women_shunned
+			doctrine = doctrine_kinslaying_accepted
+			doctrine = doctrine_homosexuality_shunned
+			doctrine = doctrine_witchcraft_shunned
+
+			#Clerical Functions
+			doctrine = doctrine_clerical_function_recruitment
+			doctrine = doctrine_clerical_succession_spiritual_appointment
+
+			doctrine = special_doctrine_sunni_denomination
+			doctrine = special_doctrine_traditionalist_sunni
+
+			localization = {
+
+				HighGodNameAlternate = tajdeed_high_god_name_alternate
+				HighGodNameAlternatePossessive = tajdeed_high_god_name_alternate_possessive
+
+				#Creator
+				CreatorName =  ansari_creator_god_name
+				CreatorNamePossessive = ansari_creator_god_name_possessive
+				CreatorSheHe = CHARACTER_SHEHE_HE
+				CreatorHerHis = CHARACTER_HERHIS_HIS
+				CreatorHerHim = CHARACTER_HERHIM_HIM
+
+				#HealthGod
+				HealthGodName = ansari_health_god_name
+				HealthGodNamePossessive = ansari_health_god_name_possessive
+				HealthGodSheHe = CHARACTER_SHEHE_HE
+				HealthGodHerHis = CHARACTER_HERHIS_HIS
+				HealthGodHerHim = CHARACTER_HERHIM_HIM
+
+				#FertilityGod
+				FertilityGodName = ansari_fertility_god_name
+				FertilityGodNamePossessive = ansari_fertility_god_name_possessive
+				FertilityGodSheHe = CHARACTER_SHEHE_HE
+				FertilityGodHerHis = CHARACTER_HERHIS_HIS
+				FertilityGodHerHim = CHARACTER_HERHIM_HIM
+
+				#WealthGod
+				WealthGodName = ansari_wealth_god_name
+				WealthGodNamePossessive = ansari_wealth_god_name_possessive
+				WealthGodSheHe = CHARACTER_SHEHE_HE
+				WealthGodHerHis = CHARACTER_HERHIS_HIS
+				WealthGodHerHim = CHARACTER_HERHIM_HIM
+
+				#HouseholdGod
+				HouseholdGodName = ansari_household_god_name
+				HouseholdGodNamePossessive = ansari_household_god_name_possessive
+				HouseholdGodSheHe = CHARACTER_SHEHE_HE
+				HouseholdGodHerHis = CHARACTER_HERHIS_HIS
+				HouseholdGodHerHim = CHARACTER_HERHIM_HIM
+
+				#FateGod
+				FateGodName = ansari_fate_god_name
+				FateGodNamePossessive = ansari_fate_god_name_possessive
+				FateGodSheHe = CHARACTER_SHEHE_HE
+				FateGodHerHis = CHARACTER_HERHIS_HIS
+				FateGodHerHim = CHARACTER_HERHIM_HIM
+
+				#KnowledgeGod
+				KnowledgeGodName = ansari_knowledge_god_name
+				KnowledgeGodNamePossessive = ansari_knowledge_god_name_possessive
+				KnowledgeGodSheHe = CHARACTER_SHEHE_HE
+				KnowledgeGodHerHis = CHARACTER_HERHIS_HIS
+				KnowledgeGodHerHim = CHARACTER_HERHIM_HIM
+
+				#WarGod
+				WarGodName = ansari_war_god_name
+				WarGodNamePossessive = ansari_war_god_name_possessive
+				WarGodSheHe = CHARACTER_SHEHE_HE
+				WarGodHerHis = CHARACTER_HERHIS_HIS
+				WarGodHerHim = CHARACTER_HERHIM_HIM
+
+				#TricksterGod
+				TricksterGodName = ansari_trickster_god_name
+				TricksterGodNamePossessive = ansari_trickster_god_name_possessive
+				TricksterGodSheHe = CHARACTER_SHEHE_HE
+				TricksterGodHerHis = CHARACTER_HERHIS_HIS
+				TricksterGodHerHim = CHARACTER_HERHIM_HIM
+
+				#NightGod
+				NightGodName = ansari_night_god_name
+				NightGodNamePossessive = ansari_night_god_name_possessive
+				NightGodSheHe = CHARACTER_SHEHE_HE
+				NightGodHerHis = CHARACTER_HERHIS_HIS
+				NightGodHerHim = CHARACTER_HERHIM_HIM
+
+				#WaterGod
+				WaterGodName = ansari_water_god_name
+				WaterGodNamePossessive = ansari_water_god_name_possessive
+				WaterGodSheHe = CHARACTER_SHEHE_HE
+				WaterGodHerHis = CHARACTER_HERHIS_HIS
+				WaterGodHerHim = CHARACTER_HERHIM_HIM
+				
+				#Pantheon and Devil
+				PantheonTerm = ansari_pantheon_term
+				PantheonTermHasHave = pantheon_term_have
+				GoodGodNames = {
+					ansari_night_god_name
+					ansari_war_god_name
+					ansari_knowledge_god_name
+					ansari_high_god_name
+					ansari_wealth_god_name
+					ansari_fate_god_name
+					ansari_fertility_god_name
+				}
+				DevilName = ansari_devil_name
+				DevilNamePossessive = ansari_devil_name_possessive
+				DevilSheHe = CHARACTER_SHEHE_HE
+				DevilHerHis = CHARACTER_HERHIS_HIS
+				DevilHerselfHimself = CHARACTER_HIMSELF
+				WitchGodName = ansari_witch_god_name
+				WitchGodSheHe = CHARACTER_SHEHE_HE
+				WitchGodHerHis = CHARACTER_HERHIS_HIS
+				WitchGodHerHim = CHARACTER_HERHIM_HIM
+				EvilGodNames = {
+					ansari_devil_name
+					ansari_witch_god_name
+				}
+				WitchGodMistressMaster = master
+				WitchGodMotherFather = father
+				
+				PriestMale = tajdeed_priest
+				PriestMalePlural = tajdeed_priest_plural
+				PriestFemale = tajdeed_priest
+				PriestFemalePlural = tajdeed_priest_plural
+				PriestNeuter = tajdeed_priest
+				PriestNeuterPlural = tajdeed_priest_plural
+				BishopMale = tajdeed_bishop
+				BishopMalePlural = tajdeed_bishop_plural
+				BishopFemale = tajdeed_bishop
+				BishopFemalePlural = tajdeed_bishop_plural
+				BishopNeuter = tajdeed_bishop
+				BishopNeuterPlural = tajdeed_bishop_plural
+			}
+		}
+
+		kebatinan = { 
+			color = { 58 145 28 }
+			icon = kebatinan
+			
+			graphical_faith = islam_religion_latam_gfx
+
+			holy_site = paramaribo
+			holy_site = georgetown
+			holy_site = st_johns_antigua
+			holy_site = naparima
+			holy_site = sao_paulo
+
+			doctrine = tenet_harmonic_syncretism
+			doctrine = harmonic_override_doctrine # necessary for the syncretism to function properly
+			doctrine = tenet_inner_journey
+			doctrine = tenet_bhakti
+
+			doctrine = doctrine_no_head
+			doctrine = doctrine_pilgrimage_local_rites
+			
+			doctrine = doctrine_monogamy
+			doctrine = doctrine_divorce_allowed
+			doctrine = doctrine_bastardry_legitimization
+			doctrine = doctrine_kinslaying_close_kin_crime
+			doctrine = doctrine_pluralism_pluralistic
+			doctrine = doctrine_clerical_succession_temporal_appointment
+			
+			doctrine = special_doctrine_non_denominational_denomination
+			doctrine = special_doctrine_guianan_spirituality_islam
+			doctrine = guianan_access
+
+			localization = {
+			
+				#HighGod
+				HighGodName = kebatinan_high_god_name
+				HighGodNamePossessive = kebatinan_high_god_name_possessive
+				HighGodNameSheHe = CHARACTER_SHEHE_HE
+				HighGodHerselfHimself = CHARACTER_HIMSELF
+				HighGodHerHis = CHARACTER_HERHIS_HIS
+
+				#Creator
+				CreatorName =  kebatinan_creator_god_name
+				CreatorNamePossessive = kebatinan_creator_god_name_possessive
+				CreatorSheHe = CHARACTER_SHEHE_HE
+				CreatorHerHis = CHARACTER_HERHIS_HIS
+				CreatorHerHim = CHARACTER_HERHIM_HIM
+
+				#HealthGod
+				HealthGodName = kebatinan_health_god_name
+				HealthGodNamePossessive = kebatinan_health_god_name_possessive
+				HealthGodSheHe = CHARACTER_SHEHE_HE
+				HealthGodHerHis = CHARACTER_HERHIS_HIS
+				HealthGodHerHim = CHARACTER_HERHIM_HIM
+
+				#FertilityGod
+				FertilityGodName = kebatinan_fertility_god_name
+				FertilityGodNamePossessive = kebatinan_fertility_god_name_possessive
+				FertilityGodSheHe = CHARACTER_SHEHE_SHE
+				FertilityGodHerHis = CHARACTER_HERHIS_HER
+				FertilityGodHerHim = CHARACTER_HERHIM_HER
+
+				#WealthGod
+				WealthGodName = kebatinan_wealth_god_name
+				WealthGodNamePossessive = kebatinan_wealth_god_name_possessive
+				WealthGodSheHe = CHARACTER_SHEHE_HE
+				WealthGodHerHis = CHARACTER_HERHIS_HIS
+				WealthGodHerHim = CHARACTER_HERHIM_HIM
+
+				#HouseholdGod
+				HouseholdGodName = kebatinan_household_god_name
+				HouseholdGodNamePossessive = kebatinan_household_god_name_possessive
+				HouseholdGodSheHe = CHARACTER_SHEHE_HE
+				HouseholdGodHerHis = CHARACTER_HERHIS_HIS
+				HouseholdGodHerHim = CHARACTER_HERHIM_HIM
+
+				#FateGod
+				FateGodName = kebatinan_fate_god_name
+				FateGodNamePossessive = kebatinan_fate_god_name_possessive
+				FateGodSheHe = CHARACTER_SHEHE_HE
+				FateGodHerHis = CHARACTER_HERHIS_HIS
+				FateGodHerHim = CHARACTER_HERHIM_HIM
+
+				#KnowledgeGod
+				KnowledgeGodName = kebatinan_knowledge_god_name
+				KnowledgeGodNamePossessive = kebatinan_knowledge_god_name_possessive
+				KnowledgeGodSheHe = CHARACTER_SHEHE_HE
+				KnowledgeGodHerHis = CHARACTER_HERHIS_HIS
+				KnowledgeGodHerHim = CHARACTER_HERHIM_HIM
+
+				#WarGod
+				WarGodName = kebatinan_war_god_name
+				WarGodNamePossessive = kebatinan_war_god_name_possessive
+				WarGodSheHe = CHARACTER_SHEHE_HE
+				WarGodHerHis = CHARACTER_HERHIS_HIS
+				WarGodHerHim = CHARACTER_HERHIM_HIM
+
+				#TricksterGod
+				TricksterGodName = kebatinan_trickster_god_name
+				TricksterGodNamePossessive = kebatinan_trickster_god_name_possessive
+				TricksterGodSheHe = CHARACTER_SHEHE_HE
+				TricksterGodHerHis = CHARACTER_HERHIS_HIS
+				TricksterGodHerHim = CHARACTER_HERHIM_HIM
+
+				#NightGod
+				NightGodName = kebatinan_night_god_name
+				NightGodNamePossessive = kebatinan_night_god_name_possessive
+				NightGodSheHe = CHARACTER_SHEHE_HE
+				NightGodHerHis = CHARACTER_HERHIS_HIS
+				NightGodHerHim = CHARACTER_HERHIM_HIM
+
+				#WaterGod
+				WaterGodName = kebatinan_water_god_name
+				WaterGodNamePossessive = kebatinan_water_god_name_possessive
+				WaterGodSheHe = CHARACTER_SHEHE_SHE
+				WaterGodHerHis = CHARACTER_HERHIS_HER
+				WaterGodHerHim = CHARACTER_HERHIM_HER
+
+				#Pantheon and Devil
+				PantheonTerm = pantheon_the_hyangs
+				PantheonTermHasHave = pantheon_term_have
+				GoodGodNames = {
+					kebatinan_high_god_name
+					kebatinan_health_god_name
+					kebatinan_household_god_name
+					kebatinan_fertility_god_name
+					kebatinan_wealth_god_name
+					kebatinan_fate_god_name
+					kebatinan_knowledge_god_name
+					kebatinan_war_god_name
+					kebatinan_night_god_name
+					kebatinan_water_god_name
+					kebatinan_death_deity_name
+					kebatinan_trickster_god_name
+				}
+				DevilName = kebatinan_devil_name
+				DevilNamePossessive = kebatinan_devil_name_possessive
+				DevilSheHe = CHARACTER_SHEHE_HE
+				DevilHerHis = CHARACTER_HERHIS_HIS
+				DevilHerselfHimself = CHARACTER_HIMSELF
+				EvilGodNames = {
+					kebatinan_devil_name
+					kebatinan_witch_god_name
+				}
+				#Names
+				ReligiousSymbol = kebatinan_religious_symbol
+				DevoteeMale = kebatinan_devotee
+				DevoteeMalePlural = kebatinan_devotee_plural
+				DevoteeFemale = kebatinan_devotee
+				DevoteeFemalePlural = kebatinan_devotee_plural
+				DevoteeNeuter = kebatinan_devotee
+				DevoteeNeuterPlural = kebatinan_devotee_plural
+				PriestMale = kebatinan_priest
+				PriestMalePlural = kebatinan_priest_plural
+				PriestFemale = kebatinan_priest
+				PriestFemalePlural = kebatinan_priest_plural
+				PriestNeuter = kebatinan_priest
+				PriestNeuterPlural = kebatinan_priest_plural
+				BishopMale = kebatinan_priest
+				BishopMalePlural = kebatinan_priest_plural
+				BishopFemale = kebatinan_priest
+				BishopFemalePlural = kebatinan_priest_plural
+				BishopNeuter = kebatinan_priest
+				BishopNeuterPlural = kebatinan_priest_plural
+
+				#Afterlife
+				DivineRealm = kebatinan_divine_realm
+				PositiveAfterLife = kebatinan_positive_afterlife
+				NegativeAfterLife = kebatinan_negative_afterlife
+				DeathDeityName = kebatinan_death_deity_name
+				DeathDeityNamePossessive = kebatinan_death_deity_name_possessive
+				DeathDeitySheHe = CHARACTER_SHEHE_HE
+				DeathDeityHerHis = CHARACTER_HERHIS_HIS
+				DeathDeityHerHim = CHARACTER_HERHIM_HIM
+				WitchGodName = kebatinan_witch_god_name
+				WitchGodHerHis = CHARACTER_HERHIS_HIS
+				WitchGodSheHe = CHARACTER_SHEHE_HE
+				WitchGodHerHim = CHARACTER_HERHIM_HIM
+				WitchGodMistressMaster = master
+				WitchGodMotherFather = father
+
+			}
+			
+ 
+		}
+
+		shriner = { #Order of the Mystic Shrine
+			color = { 51 178 25 }
+			icon = shriner
+			religious_head = d_shriner
+
+			holy_site = tampa_shriner
+			holy_site = manhattan_shriner
+			holy_site = jacksonville_shriner
+			holy_site = new_orleans_shriner
+			holy_site = atlanta_shriner
+			holy_site = chicago_shriner
+			holy_site = charlotte_shriner
+			holy_site = detroit_shriner # NEOMOOR EDIT: D-Mecca, inactive until ya_shamal_decision
+			
+			reserved_male_names = {
+				Aahmes Abba Abdallah Abraham Akdar Al-Adrin Al-Rashid Aladdin Albedoo Alcazar Ali Alkoran Aloha Anah Arab Ayatollah Azan Babur Bagdad Barack Cairo Crassus Crescent Cyprus Cyrus Damascus Darius Elzagal Ezekiel Fatwa Fez Hadji Halal Harun Hejaz Ibrahim Inshallah Irak Ishmael Jericho Jordan Kaaba Kalif Karnak Kem Khosrow Kismet Lu Bu Mahmud Maimonides Malaikah Malcolm Mashallah Mehmed Merneptah Mirza Morocco Moslah Moslem Muhammed Muhammed Ali Murat Mursili Nader Nebuchadnezzar Osiris Osman Ozymandias Pharaoh Priam Pyramid Rajah Rameses Sabbar Salaam Saladin Scimitar Sesostris Sinbad Solomon Suleiman Timbuktu Timur Tut Tutankhamun Xerxes Yunan Zagazig Zedekiah Zembo
+			}
+			reserved_female_names = {
+				Acacia Afifi Aisha Akha Alchemi Algeria Alhambra Alkaly Aloha Andalusia Antioch Arabia Asia Bahia Cleopatra Djenne Egypt Euphrates Fatima Habibi Hadji Hatshepsut Hecuba Heliogabalus India Isis Ismailia Jasmine Jeannie Jerusalem Kaaba Khedive Lu Lu Malala Mecca Medina Medina Minaret Morgiana Mulan Nefertiti Nemesis Nile Oasis Orient Persia Sahara Scheherazade Shahrazad Sharon Sinai Sphinx Suez Surah Syria Tadmor Tehran Tigris Tunis Wa Wa Wahabi Wasabi Yaarab Yasmin Yelduz Zagazig Zem Zem Zenobia Ziggurat Ziyara Zorah Zuhrah
+			}
+
+
+			#Tenet
+			doctrine = tenet_ritual_celebrations
+			doctrine = tenet_option_for_the_poor
+			doctrine = tenet_communion
+
+			#DOCTRINES
+
+			#Main Group
+			doctrine = special_doctrine_non_denominational_denomination
+			doctrine = special_doctrine_one_ummah
+			doctrine = special_doctrine_masonic_origins
+
+			doctrine = doctrine_spiritual_head
+			doctrine = doctrine_divorce_allowed #???
+			doctrine = doctrine_witchcraft_shunned
+			doctrine = doctrine_clerical_succession_spiritual_fixed_appointment
+			doctrine = doctrine_funeral_mummification
+			
+			holy_order_names = {
+				{ name = "holy_order_pharaohs" coat_of_arms = "ho_pharoahs" }
+				{ name = "holy_order_legion_of_honor" coat_of_arms = "ho_legion_of_honor" }
+				{ name = "holy_order_sandman_unit" coat_of_arms = "ho_sandman" }
+				{ name = "holy_order_provost_guard" coat_of_arms = "ho_provost_guard" }
+				{ name = "holy_order_swamp_rats" coat_of_arms = "ho_swamp_rats" }
+				{ name = "holy_order_keystone_kops" coat_of_arms = "ho_keystone_kops" }
+				{ name = "holy_order_sharpshooters" coat_of_arms = "ho_sharpshooters" }
+				{ name = "holy_order_oriental_band" coat_of_arms = "ho_oriental_band" }
+			}	
+
+			localization = {
+				#HighGod
+				HighGodName = shriner_high_god_name
+				HighGodNamePossessive = shriner_high_god_name_possessive
+				HighGodNameSheHe = CHARACTER_SHEHE_HE
+				HighGodHerselfHimself = CHARACTER_HIMSELF
+				HighGodHerHis = CHARACTER_HERHIS_HIS
+				HighGodNameAlternate = shriner_high_god_name
+				HighGodNameAlternatePossessive = shriner_high_god_name_possessive
+
+				#Creator
+				CreatorName =  shriner_creator_god_name
+				CreatorNamePossessive = shriner_creator_god_name_possessive
+				CreatorSheHe = CHARACTER_SHEHE_HE
+				CreatorHerHis = CHARACTER_HERHIS_HIS
+				CreatorHerHim = CHARACTER_HERHIM_HIM
+
+				#HealthGod
+				HealthGodName = shriner_health_god_name
+				HealthGodNamePossessive = shriner_health_god_name_possessive
+				HealthGodSheHe = CHARACTER_SHEHE_HE
+				HealthGodHerHis = CHARACTER_HERHIS_HIS
+				HealthGodHerHim = CHARACTER_HERHIM_HIM
+
+				#FertilityGod
+				FertilityGodName = shriner_fertility_god_name
+				FertilityGodNamePossessive = shriner_fertility_god_name_possessive
+				FertilityGodSheHe = CHARACTER_SHEHE_HE
+				FertilityGodHerHis = CHARACTER_HERHIS_HIS
+				FertilityGodHerHim = CHARACTER_HERHIM_HIM
+
+				#WealthGod
+				WealthGodName = shriner_wealth_god_name
+				WealthGodNamePossessive = shriner_wealth_god_name_possessive
+				WealthGodSheHe = CHARACTER_SHEHE_THEY
+				WealthGodHerHis = CHARACTER_HERHIS_THEIR
+				WealthGodHerHim = CHARACTER_HERHIM_THEM
+
+				#HouseholdGod
+				HouseholdGodName = shriner_household_god_name
+				HouseholdGodNamePossessive = shriner_household_god_name_possessive
+				HouseholdGodSheHe = CHARACTER_SHEHE_THEY
+				HouseholdGodHerHis = CHARACTER_HERHIS_THEIR
+				HouseholdGodHerHim = CHARACTER_HERHIM_THEM
+
+				#FateGod
+				FateGodName = shriner_fate_god_name
+				FateGodNamePossessive = shriner_fate_god_name_possessive
+				FateGodSheHe = CHARACTER_SHEHE_SHE
+				FateGodHerHis = CHARACTER_HERHIS_HER
+				FateGodHerHim = CHARACTER_HERHIM_HER
+
+				#KnowledgeGod
+				KnowledgeGodName = shriner_knowledge_god_name
+				KnowledgeGodNamePossessive = shriner_knowledge_god_name_possessive
+				KnowledgeGodSheHe = CHARACTER_SHEHE_HE
+				KnowledgeGodHerHis = CHARACTER_HERHIS_HIS
+				KnowledgeGodHerHim = CHARACTER_HERHIM_HIM
+
+				#WarGod
+				WarGodName = shriner_war_god_name
+				WarGodNamePossessive = shriner_war_god_name_possessive
+				WarGodSheHe = CHARACTER_SHEHE_HE
+				WarGodHerHis = CHARACTER_HERHIS_HIS
+				WarGodHerHim = CHARACTER_HERHIM_HIM
+
+				#TricksterGod
+				TricksterGodName = shriner_trickster_god_name
+				TricksterGodNamePossessive = shriner_trickster_god_name_possessive
+				TricksterGodSheHe = CHARACTER_SHEHE_HE
+				TricksterGodHerHis = CHARACTER_HERHIS_HIS
+				TricksterGodHerHim = CHARACTER_HERHIM_HIM
+
+				#NightGod
+				NightGodName = shriner_night_god_name
+				NightGodNamePossessive = shriner_night_god_name_possessive
+				NightGodSheHe = CHARACTER_SHEHE_HE
+				NightGodHerHis = CHARACTER_HERHIS_HIS
+				NightGodHerHim = CHARACTER_HERHIM_HIM
+
+				#WaterGod
+				WaterGodName = shriner_water_god_name
+				WaterGodNamePossessive = shriner_water_god_name_possessive
+				WaterGodSheHe = CHARACTER_SHEHE_HE
+				WaterGodHerHis = CHARACTER_HERHIS_HIS
+				WaterGodHerHim = CHARACTER_HERHIM_HIM
+
+				#Pantheon and Devil
+				PantheonTerm = shriner_high_god_name
+				PantheonTermHasHave = pantheon_term_has
+				GoodGodNames = {
+					islam_high_god_name
+					islam_good_god_rahim
+					islam_good_god_the_most_gracious
+					islam_good_god_the_giver_of_peace
+					islam_good_god_the_one
+					islam_good_god_the_prophet
+					islam_good_god_muhammad
+					shriner_good_god_mikaeel
+					shriner_good_god_solomon
+					shriner_good_god_yasmin
+				}
+				DevilName = shriner_devil_name
+				DevilNamePossessive = shriner_devil_name_possessive
+				DevilSheHe = CHARACTER_SHEHE_HE
+				DevilHerHis = CHARACTER_HERHIS_HIS
+				DevilHerselfHimself = CHARACTER_HIMSELF
+				EvilGodNames = {
+					shriner_evil_god_beelzebub
+					shriner_evil_god_theprinces
+				}
+				#Names
+				HouseOfWorship = shriner_house_of_worship
+				HouseOfWorshipPlural = shriner_house_of_worship_plural
+				ReligiousSymbol = shriner_religious_symbol
+				ReligiousText = shriner_religious_text
+				ReligiousHeadName = shriner_religious_head_title
+				ReligiousHeadTitleName = shriner_religious_head_title_name
+				DevoteeMale = shriner_adherent
+				DevoteeMalePlural = shriner_adherent_plural
+				DevoteeFemale = shriner_adherent
+				DevoteeFemalePlural = shriner_adherent_plural
+				DevoteeNeuter = shriner_adherent
+				DevoteeNeuterPlural = shriner_adherent_plural
+				PriestMale = shriner_priest
+				PriestMalePlural = shriner_priest_plural
+				PriestFemale = shriner_priest
+				PriestFemalePlural = shriner_priest_plural
+				PriestNeuter = shriner_priest
+				PriestNeuterPlural = shriner_priest_plural
+				AltPriestTermPlural = islam_priest_alternate_plural
+				BishopMale = shriner_bishop
+				BishopMalePlural = shriner_bishop_plural
+				BishopFemale = shriner_bishop
+				BishopFemalePlural = shriner_bishop_plural
+				BishopNeuter = shriner_bishop
+				BishopNeuterPlural = shriner_bishop_plural
+
+				#Afterlife
+				DivineRealm = shriner_positive_afterlife
+				PositiveAfterLife = shriner_positive_afterlife
+				NegativeAfterLife = shriner_negative_afterlife
+				DeathDeityName = shriner_death_deity_name
+				DeathDeityNamePossessive = shriner_death_deity_name_possessive
+				DeathDeitySheHe = CHARACTER_SHEHE_HE
+				DeathDeityHerHis = CHARACTER_HERHIS_HIS
+				DeathDeityHerHim = CHARACTER_HERHIM_HIM
+				WitchGodName = shriner_witch_god_name
+				WitchGodHerHis = CHARACTER_HERHIS_HIS
+				WitchGodSheHe = CHARACTER_SHEHE_HE
+				WitchGodHerHim = CHARACTER_HERHIM_HIM
+				WitchGodMistressMaster = master
+				WitchGodMotherFather = father
+
+
+				GHWName = ghw_great_parade
+				GHWNamePlural = ghw_great_parades		
+			}
+		}
+
+		misrist = { #Scientific Truth of Allah
+			color = { 51 204 0 }
+			icon = misrist
+			
+			graphical_faith = islam_religion_anglo_gfx
+			
+			#religious_head = d_misrist
+
+
+			holy_site = chicago
+			holy_site = detroit
+			holy_site = manhattan
+			holy_site = atlanta
+			holy_site = birmingham
+
+			doctrine = tenet_gnosticism
+			doctrine = tenet_melodic_transmission
+			doctrine = tenet_liberty_or_death
+
+			#Main Group
+			doctrine = doctrine_no_head
+
+			#Marriage
+			doctrine = doctrine_concubines
+			doctrine = doctrine_divorce_allowed
+			doctrine = doctrine_bastardry_legitimization
+			doctrine = doctrine_consanguinity_restricted
+			doctrine = ao_doctrine_adoption_reason_heirless
+			doctrine = ao_doctrine_adoption_relation_lowerborn
+
+			#Crimes
+			doctrine = doctrine_homosexuality_crime
+			doctrine = doctrine_adultery_men_accepted
+			doctrine = doctrine_kinslaying_close_kin_crime
+			doctrine = doctrine_witchcraft_accepted
+
+			#Clerical Functions
+			doctrine = doctrine_clerical_function_recruitment
+			doctrine = doctrine_funeral_taboo
+			
+			doctrine = doctrine_pilgrimage_encouraged
+			doctrine = special_doctrine_is_african_descended_faith
+			
+			holy_order_names = {
+				{ name = "holy_order_fruit_of_islam" }
+				{ name = "holy_order_the_arkestra" }
+			}
+			
+			doctrine = special_doctrine_opt_out_denomination
+			doctrine = special_doctrine_faith_of_my_ancestors
+
+			localization = {
+				#HighGod
+				HighGodName = misrist_high_god_name
+				HighGodNamePossessive = misrist_high_god_name_possessive
+				HighGodNameSheHe = CHARACTER_SHEHE_HE
+				HighGodHerselfHimself = CHARACTER_HIMSELF
+				HighGodHerHis = CHARACTER_HERHIS_HIS
+
+				#Creator
+				CreatorName =  misrist_creator_god_name
+				CreatorNamePossessive = misrist_creator_god_name_possessive
+				CreatorSheHe = CHARACTER_SHEHE_HE
+				CreatorHerHis = CHARACTER_HERHIS_HIS
+				CreatorHerHim = CHARACTER_HERHIM_HIM
+
+				#HealthGod
+				HealthGodName = misrist_health_god_name
+				HealthGodNamePossessive = misrist_health_god_name_possessive
+				HealthGodSheHe = CHARACTER_SHEHE_SHE
+				HealthGodHerHis = CHARACTER_HERHIS_HER
+				HealthGodHerHim = CHARACTER_HERHIM_HER
+
+				#FertilityGod
+				FertilityGodName = misrist_fertility_god_name
+				FertilityGodNamePossessive = misrist_fertility_god_name_possessive
+				FertilityGodSheHe = CHARACTER_SHEHE_SHE
+				FertilityGodHerHis = CHARACTER_HERHIS_HER
+				FertilityGodHerHim = CHARACTER_HERHIM_HER
+
+				#WealthGod
+				WealthGodName = misrist_wealth_god_name
+				WealthGodNamePossessive = misrist_wealth_god_name_possessive
+				WealthGodSheHe = CHARACTER_SHEHE_HE
+				WealthGodHerHis = CHARACTER_HERHIS_HIS
+				WealthGodHerHim = CHARACTER_HERHIM_HIM
+
+				#HouseholdGod
+				HouseholdGodName = misrist_household_god_name
+				HouseholdGodNamePossessive = misrist_household_god_name_possessive
+				HouseholdGodSheHe = CHARACTER_SHEHE_HE
+				HouseholdGodHerHis = CHARACTER_HERHIS_HIS
+				HouseholdGodHerHim = CHARACTER_HERHIM_HIM
+
+				#FateGod
+				FateGodName = misrist_fate_god_name
+				FateGodNamePossessive = misrist_fate_god_name_possessive
+				FateGodSheHe = CHARACTER_SHEHE_HE
+				FateGodHerHis = CHARACTER_HERHIS_HIS
+				FateGodHerHim = CHARACTER_HERHIM_HIM
+
+				#KnowledgeGod
+				KnowledgeGodName = misrist_knowledge_god_name
+				KnowledgeGodNamePossessive = misrist_knowledge_god_name_possessive
+				KnowledgeGodSheHe = CHARACTER_SHEHE_HE
+				KnowledgeGodHerHis = CHARACTER_HERHIS_HIS
+				KnowledgeGodHerHim = CHARACTER_HERHIM_HIM
+
+				#WarGod
+				WarGodName = misrist_war_god_name
+				WarGodNamePossessive = misrist_war_god_name_possessive
+				WarGodSheHe = CHARACTER_SHEHE_HE
+				WarGodHerHis = CHARACTER_HERHIS_HIS
+				WarGodHerHim = CHARACTER_HERHIM_HIM
+
+				#TricksterGod
+				TricksterGodName = misrist_trickster_god_name
+				TricksterGodNamePossessive = misrist_trickster_god_name_possessive
+				TricksterGodSheHe = CHARACTER_SHEHE_HE
+				TricksterGodHerHis = CHARACTER_HERHIS_HIS
+				TricksterGodHerHim = CHARACTER_HERHIM_HIM
+
+				#NightGod
+				NightGodName = misrist_night_god_name
+				NightGodNamePossessive = misrist_night_god_name_possessive
+				NightGodSheHe = CHARACTER_SHEHE_HE
+				NightGodHerHis = CHARACTER_HERHIS_HIS
+				NightGodHerHim = CHARACTER_HERHIM_HIM
+
+				#WaterGod
+				WaterGodName = misrist_water_god_name
+				WaterGodNamePossessive = misrist_water_god_name_possessive
+				WaterGodSheHe = CHARACTER_SHEHE_HE
+				WaterGodHerHis = CHARACTER_HERHIS_HIS
+				WaterGodHerHim = CHARACTER_HERHIM_HIM
+
+				#Pantheon and Devil
+				PantheonTerm = misrist_pantheon
+				PantheonTermHasHave = pantheon_term_has
+				GoodGodNames = {
+					misrist_high_god_name
+					misrist_health_god_name
+				}
+				DevilName = misrist_devil_name
+				DevilNamePossessive = misrist_devil_name_possessive
+				DevilSheHe = CHARACTER_SHEHE_HE
+				DevilHerHis = CHARACTER_HERHIS_HIS
+				DevilHerselfHimself = CHARACTER_HIMSELF
+				EvilGodNames = {
+					misrist_devil_name
+				}
+				#Names
+				HouseOfWorship = misrist_house_of_worship
+				HouseOfWorshipPlural = misrist_house_of_worship_plural
+				ReligiousSymbol = misrist_religious_symbol
+				ReligiousText = misrist_religious_text
+				ReligiousHeadName = misrist_religious_head_title
+				ReligiousHeadTitleName = misrist_religious_head_title_name
+				DevoteeMale = misrist_devotee_male
+				DevoteeMalePlural = misrist_devotee_male_plural
+				DevoteeFemale = misrist_devotee_female
+				DevoteeFemalePlural = misrist_devotee_female_plural
+				DevoteeNeuter = misrist_devotee_neuter
+				DevoteeNeuterPlural = misrist_devotee_neuter_plural
+				PriestMale = misrist_priest
+				PriestMalePlural = misrist_priest_plural
+				PriestFemale = misrist_priest
+				PriestFemalePlural = misrist_priest_plural
+				PriestNeuter = misrist_priest
+				PriestNeuterPlural = misrist_priest_plural
+				AltPriestTermPlural = islam_priest_alternate_plural
+				BishopMale = misrist_priest
+				BishopMalePlural = misrist_priest_plural
+				BishopFemale = misrist_priest
+				BishopFemalePlural = misrist_priest_plural
+				BishopNeuter = misrist_priest
+				BishopNeuterPlural = misrist_priest_plural
+
+				#Afterlife
+				DivineRealm = misrist_positive_afterlife
+				PositiveAfterLife = misrist_positive_afterlife
+				NegativeAfterLife = misrist_negative_afterlife
+				DeathDeityName = misrist_death_deity_name
+				DeathDeityNamePossessive = misrist_death_deity_name_possessive
+				DeathDeitySheHe = CHARACTER_SHEHE_HE
+				DeathDeityHerHis = CHARACTER_HERHIS_HIS
+				DeathDeityHerHim = CHARACTER_HERHIM_HIM
+				WitchGodName = misrist_witch_god_name
+				WitchGodHerHis = CHARACTER_HERHIS_HIS
+				WitchGodSheHe = CHARACTER_SHEHE_HE
+				WitchGodHerHim = CHARACTER_HERHIM_HIM
+				WitchGodMistressMaster = witch_spirit
+				WitchGodMotherFather = witch_Source
+
+
+				GHWName = ghw_great_jihad
+				GHWNamePlural = ghw_great_jihads		
+			}
+		}
+	}
+}

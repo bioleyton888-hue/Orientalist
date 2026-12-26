@@ -9,6 +9,7 @@
  trait_mawlid_al_fez_character_desc:0 "[ROOT.GetCharacter.GetTitledFirstNameNoTooltip] was born to the Imperial Potentate and carries the blessing of the Shrine from birth."
 
  # D-Mecca holy site
+ holy_site_detroit_shriner_name:0 "D-Mecca"
  holy_site_detroit_shriner_effect_name:0 "D-Mecca"
 
  # Ya-Shamal nickname
@@ -58,7 +59,7 @@
 
  # ate_shriner.0001 — Ya-Shamal ceremony event
  ate_shriner.0001.t:0 "Liberate Detroit"
- ate_shriner.0001.desc:0 "All praise is due to the Greatest! Once more has Detroit been brought under the fold of the Islamic faithful, as [ROOT.GetTitledFirstNameNoTooltip] declares a month of celebration across the Shriner world in commemoration of the reconquest of the seat of House el-Shabazz. By virtue of this conquest, many have begun revering them as Ya-Shamal — also known as the Mahdi — the hero prophesied in the Alcoran and the Sunnah of the Prophet, who will honor them, their family, and their companions — the hero who will defeat Yakub and his works once and for all."
+ ate_shriner.0001.desc:0 "All praise is due to the Greatest! Once more has Detroit been brought under the fold of the Islamic faithful, as [ROOT.Char.GetTitledFirstNameNoTooltip] declares a month of celebration across the Shriner world in commemoration of the reconquest of the seat of House el-Shabazz. By virtue of this conquest, many have begun revering them as Ya-Shamal — also known as the Mahdi — the hero prophesied in the Alcoran and the Sunnah of the Prophet, who will honor them, their family, and their companions — the hero who will defeat Yakub and his works once and for all."
  ate_shriner.0001.a:0 "Badroulbadour's struggle was not for naught!"
 
 # Badroulbadour Chain — ate_badroulbadour.0001-0006
